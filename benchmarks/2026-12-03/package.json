@@ -1,0 +1,9 @@
+{
+  "name": "ergo-comparison-checks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local browser grading for the recorded three-task comparison",
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

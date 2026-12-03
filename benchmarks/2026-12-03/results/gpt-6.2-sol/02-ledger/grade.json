@@ -1,0 +1,110 @@
+{
+  "passed": 26,
+  "total": 26,
+  "checks": [
+    {
+      "name": " object keys",
+      "passed": true
+    },
+    {
+      "name": ".by_currency object keys",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.AUD object keys",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.AUD.gross_cents",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.AUD.effective_refunds_cents",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.AUD.net_cents",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.AUD.paid_orders",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.USD object keys",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.USD.gross_cents",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.USD.effective_refunds_cents",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.USD.net_cents",
+      "passed": true
+    },
+    {
+      "name": ".by_currency.USD.paid_orders",
+      "passed": true
+    },
+    {
+      "name": ".duplicate_row_ids",
+      "passed": true
+    },
+    {
+      "name": ".outside_window_row_ids",
+      "passed": true
+    },
+    {
+      "name": ".orphan_refund_row_ids",
+      "passed": true
+    },
+    {
+      "name": ".excess_refunds_cents_by_order object keys",
+      "passed": true
+    },
+    {
+      "name": ".excess_refunds_cents_by_order.A2",
+      "passed": true
+    },
+    {
+      "name": ".net_cents_by_order object keys",
+      "passed": true
+    },
+    {
+      "name": ".net_cents_by_order.A1",
+      "passed": true
+    },
+    {
+      "name": ".net_cents_by_order.A2",
+      "passed": true
+    },
+    {
+      "name": ".net_cents_by_order.A3",
+      "passed": true
+    },
+    {
+      "name": ".net_cents_by_order.A4",
+      "passed": true
+    },
+    {
+      "name": ".net_cents_by_order.A5",
+      "passed": true
+    },
+    {
+      "name": ".net_cents_by_order.U1",
+      "passed": true
+    },
+    {
+      "name": ".net_cents_by_order.U4",
+      "passed": true
+    },
+    {
+      "name": ".net_cents_by_order.U5",
+      "passed": true
+    }
+  ]
+}

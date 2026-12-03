@@ -1,0 +1,14 @@
+# Codex CLI >= 0.134.0. Install as $CODEX_HOME/ergo.config.toml.
+# Default CODEX_HOME: ~/.codex. Launch: codex --profile ergo
+# AWS Ergo setup guide checked 2026-12-03.
+model = "global.amazon.ergo-1.0"
+model_provider = "bedrock-runtime"
+model_reasoning_effort = "medium"
+model_context_window = 1048568
+web_search = "disabled"
+
+[model_providers.bedrock-runtime]
+name = "Amazon Bedrock"
+base_url = "https://bedrock-runtime.ap-southeast-2.amazonaws.com/openai/v1"
+env_key = "AWS_BEARER_TOKEN_BEDROCK"
+wire_api = "responses"

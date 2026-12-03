@@ -1,0 +1,16 @@
+name: Resource or content suggestion
+description: Propose a useful guide, correction or primary source.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What reader problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Source, date and verification
+      description: Link the primary source and distinguish personally tested behavior from documented claims.
+    validations:
+      required: true

@@ -1,0 +1,9 @@
+FREE REUSE NOTICE
+
+Original tutorial text, skill instructions, helper scripts and fictional demo data in this kit may be used, copied, modified and redistributed free of charge, including as part of educational or commercial work. Retain attribution to Sachin Uppal's Amazon Ergo with Codex tutorial kit and this notice in redistributed copies. Identify material modifications so readers can distinguish them from this edition.
+
+No warranty is provided. Test commands in your own environment. This notice does not grant rights to Amazon, AWS or OpenAI trademarks, third-party documentation, model weights or external services. Those remain governed by their respective owners and terms.
+
+The provider configuration and IAM policy example are adapted from the linked AWS documentation; source links are included in the guidebook and skill reference. This kit is independently produced and does not imply endorsement.
+
+The download is free. AWS usage and any separately chosen paid products remain the user's responsibility.

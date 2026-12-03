@@ -1,0 +1,11 @@
+{
+  "by_currency": {
+    "AUD": {"gross_cents": 17634, "effective_refunds_cents": 6100, "net_cents": 11534, "paid_orders": 5},
+    "USD": {"gross_cents": 10098, "effective_refunds_cents": 2098, "net_cents": 8000, "paid_orders": 3}
+  },
+  "duplicate_row_ids": ["r06", "r20", "r22"],
+  "outside_window_row_ids": ["r05", "r11", "r13"],
+  "orphan_refund_row_ids": ["r09", "r14", "r21"],
+  "excess_refunds_cents_by_order": {"A2": 1000},
+  "net_cents_by_order": {"A1": 7000, "A2": 0, "A3": 3333, "A4": 200, "A5": 1001, "U1": 4000, "U4": 0, "U5": 4000}
+}

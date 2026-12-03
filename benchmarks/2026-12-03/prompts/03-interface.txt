@@ -1,0 +1,14 @@
+Build a polished, responsive single-file expense tracker called Launch Budget in index.html (HTML, inline CSS, vanilla JS). No external assets, libraries, fonts, network calls, or build step. Do not use tools, browse, access files, or ask questions. This is a single-response interface-generation test. Return only {"files":[{"path":"index.html","content":"COMPLETE HTML SOURCE"}]}. No Markdown fences.
+
+Functional contract:
+- Fixed budget $500.00. On first use seed exactly three expenses: Design / Design / 120.00; Hosting / Hosting / 30.00; Tools / Tools / 50.00. Here the fields are name / category / amount. Show budget, total spent, remaining, and a progress indicator.
+- Provide labelled inputs with data-testid="expense-name", "expense-category" (a select with option values Design, Hosting, Tools, Other), "expense-amount"; a submit button data-testid="add-expense".
+- Reject blank/whitespace-only names and amounts that are zero, negative, nonnumeric, or have more than two decimal places. Display an accessible nonempty error with data-testid="error-message". Reject invalid submissions without altering data. Trim valid names; use integer cents internally. Show money with two decimals.
+- Each visible expense has data-testid="expense-row" and contains its name, category, amount, and a working delete button data-testid="delete-expense". Render names as text (never HTML).
+- A category filter select has data-testid="filter-category" and values All, Design, Hosting, Tools, Other. Filter the rows only; summary totals always include ALL expenses.
+- Summary value elements use data-testid="budget-value", "spent-value", "remaining-value". Their text contains ONLY the currency amount, optionally prefixed with $. Remaining can go negative when over budget; show a clear warning.
+- Persist expenses with localStorage across reloads. On fresh storage seed the three expenses. An intentionally empty saved list must stay empty after reload. A reset button data-testid="reset-expenses" restores exactly the original three rows, the All filter, and default summary values, without a confirmation dialog.
+- Show data-testid="empty-state" when no rows match the current filter or the list is empty.
+- Must work by keyboard and at desktop (1440x900) and mobile (390x844) widths with no horizontal page overflow.
+
+Visual brief: a professional finance dashboard with a warm off-white background, dark ink typography, restrained green accents, strong numeric hierarchy, clear spacing and a deliberate mobile layout. Make it attractive for a video demo. Functional correctness and design are evaluated separately.

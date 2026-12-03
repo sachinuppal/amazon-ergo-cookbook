@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "profile": "amazon-ergo",
+  "source_region": "ap-southeast-2",
+  "model_requested": "global.amazon.ergo-1.0",
+  "api": "Responses",
+  "reasoning_effort": "medium",
+  "max_output_tokens": 8192,
+  "smoke_test_passed": false,
+  "http_status": 400,
+  "error_body": "{\"error\":{\"message\":\"Operation not allowed\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"validation_error\"}}",
+  "request_id": "redacted; original retained privately",
+  "elapsed_seconds": 4.231
+}

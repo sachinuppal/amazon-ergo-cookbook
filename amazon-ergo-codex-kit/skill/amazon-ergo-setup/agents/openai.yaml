@@ -1,0 +1,4 @@
+interface:
+  display_name: "Amazon Ergo Setup"
+  short_description: "Fix AWS project access and connect Codex to Ergo"
+  default_prompt: "Use $amazon-ergo-setup to check my AWS project access, configure Ergo in Codex, and verify a real model response and local tool use."

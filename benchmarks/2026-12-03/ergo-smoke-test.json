@@ -1,0 +1,22 @@
+{
+  "checked_date": "2026-12-03",
+  "profile": "amazon-ergo",
+  "api_calls": [
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "error",
+      "error": "ValidationException: An error occurred (ValidationException) when calling the Converse operation: Operation not allowed"
+    }
+  ],
+  "model_requested": "global.amazon.ergo-1.0",
+  "source_region": "ap-southeast-2",
+  "max_output_tokens": 8192,
+  "elapsed_seconds": 0.985,
+  "smoke_test_passed": false,
+  "error_message": "An error occurred (ValidationException) when calling the Converse operation: Operation not allowed",
+  "aws_error": {
+    "Message": "Operation not allowed",
+    "Code": "ValidationException"
+  }
+}

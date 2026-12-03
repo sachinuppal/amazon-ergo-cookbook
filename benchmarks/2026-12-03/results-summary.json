@@ -1,0 +1,223 @@
+[
+  {
+    "model": "amazon-ergo-1.0",
+    "model_label": "Amazon Ergo 1.0",
+    "task": "01-cart",
+    "title": "Fix the shopping cart",
+    "status": "not_run_access_error",
+    "passed": null,
+    "total": null
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "model_label": "GPT-6.2 Astra",
+    "task": "01-cart",
+    "title": "Fix the shopping cart",
+    "status": "completed",
+    "passed": 46,
+    "total": 46,
+    "elapsed_seconds": 31.846,
+    "usage": {
+      "input_tokens": 15798,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 890,
+      "reasoning_output_tokens": 71
+    },
+    "failures": []
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "model_label": "GPT-6.2 Sol",
+    "task": "01-cart",
+    "title": "Fix the shopping cart",
+    "status": "completed",
+    "passed": 46,
+    "total": 46,
+    "elapsed_seconds": 30.954,
+    "usage": {
+      "input_tokens": 17910,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1285,
+      "reasoning_output_tokens": 456
+    },
+    "failures": []
+  },
+  {
+    "model": "amazon-ergo-1.0",
+    "model_label": "Amazon Ergo 1.0",
+    "task": "02-ledger",
+    "title": "Reconcile the ledger",
+    "status": "not_run_access_error",
+    "passed": null,
+    "total": null
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "model_label": "GPT-6.2 Astra",
+    "task": "02-ledger",
+    "title": "Reconcile the ledger",
+    "status": "completed",
+    "passed": 26,
+    "total": 26,
+    "elapsed_seconds": 11.352,
+    "usage": {
+      "input_tokens": 16866,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 253,
+      "reasoning_output_tokens": 46
+    },
+    "failures": []
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "model_label": "GPT-6.2 Sol",
+    "task": "02-ledger",
+    "title": "Reconcile the ledger",
+    "status": "completed",
+    "passed": 26,
+    "total": 26,
+    "elapsed_seconds": 12.343,
+    "usage": {
+      "input_tokens": 18980,
+      "cached_input_tokens": 9344,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 315,
+      "reasoning_output_tokens": 108
+    },
+    "failures": []
+  },
+  {
+    "model": "amazon-ergo-1.0",
+    "model_label": "Amazon Ergo 1.0",
+    "task": "03-interface",
+    "title": "Build Launch Budget",
+    "status": "not_run_access_error",
+    "passed": null,
+    "total": null
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "model_label": "GPT-6.2 Astra",
+    "task": "03-interface",
+    "title": "Build Launch Budget",
+    "status": "completed",
+    "passed": 4,
+    "total": 21,
+    "elapsed_seconds": 116.054,
+    "usage": {
+      "input_tokens": 15778,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5509,
+      "reasoning_output_tokens": 0
+    },
+    "failures": [
+      {
+        "name": "initial seeded rows",
+        "passed": false,
+        "detail": "Expected 3 rows"
+      },
+      {
+        "name": "initial spend",
+        "passed": false,
+        "detail": "Expected 200.00"
+      },
+      {
+        "name": "add and decimal arithmetic",
+        "passed": false,
+        "detail": "New expense missing"
+      },
+      {
+        "name": "persistence on reload",
+        "passed": false,
+        "detail": "Did not persist"
+      },
+      {
+        "name": "filter rows only",
+        "passed": false,
+        "detail": "Wrong filtered count"
+      },
+      {
+        "name": "delete filtered expense",
+        "passed": false,
+        "detail": "locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('expense-row').first().getByTestId('delete-expense')\u001b[22m\n"
+      },
+      {
+        "name": "reset restores state and filter",
+        "passed": false,
+        "detail": "Reset rows"
+      },
+      {
+        "name": "reject blank name",
+        "passed": false,
+        "detail": "Invalid expense accepted"
+      },
+      {
+        "name": "reject zero amount",
+        "passed": false,
+        "detail": "Invalid expense accepted"
+      },
+      {
+        "name": "reject negative amount",
+        "passed": false,
+        "detail": "Invalid expense accepted"
+      },
+      {
+        "name": "reject three decimals",
+        "passed": false,
+        "detail": "Invalid expense accepted"
+      },
+      {
+        "name": "name safely rendered as text",
+        "passed": false,
+        "detail": "Name should be accepted as text"
+      },
+      {
+        "name": "over-budget arithmetic",
+        "passed": false,
+        "detail": "Wrong over-budget summary"
+      },
+      {
+        "name": "empty list remains empty after reload",
+        "passed": false,
+        "detail": "locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('expense-row').first().getByTestId('delete-expense')\u001b[22m\n"
+      },
+      {
+        "name": "keyboard submission and trimmed name",
+        "passed": false,
+        "detail": "Keyboard submission failed"
+      },
+      {
+        "name": "reject nonnumeric amount",
+        "passed": false,
+        "detail": "Nonnumeric amount accepted"
+      },
+      {
+        "name": "inputs have accessible labels",
+        "passed": false,
+        "detail": "Missing label: filter-category"
+      }
+    ]
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "model_label": "GPT-6.2 Sol",
+    "task": "03-interface",
+    "title": "Build Launch Budget",
+    "status": "completed",
+    "passed": 21,
+    "total": 21,
+    "elapsed_seconds": 142.842,
+    "usage": {
+      "input_tokens": 17894,
+      "cached_input_tokens": 3968,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 6931,
+      "reasoning_output_tokens": 1088
+    },
+    "failures": []
+  }
+]

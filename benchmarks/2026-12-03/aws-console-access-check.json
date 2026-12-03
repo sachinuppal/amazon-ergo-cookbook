@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03",
+  "project_profile": "amazon-ergo",
+  "selected_region": "ap-southeast-2",
+  "surface": "Chrome extension; signed-in Bedrock console and AWS Settings",
+  "bedrock_dialog": "Upgrade to paid plan to access this service.",
+  "upgrade_url": "https://settings.aws.com/billing/upgrade",
+  "review": {
+    "upfront_upgrade_fee": "None stated",
+    "credits": "Retained according to upgrade page",
+    "selected_monthly_spend_limit_usd": 20,
+    "taxes": "Additional; limit applies before tax",
+    "early_cost_controls": "Optional controls skipped; no resource pauses enabled",
+    "final_button": "Upgrade account",
+    "final_action": "Accepts AWS pay-as-you-go pricing; billed monthly for usage"
+  },
+  "upgrade_completed": true,
+  "pending": "Ergo model authorization remains unresolved after the upgrade",
+  "inference_retried_after_upgrade": true,
+  "advanced_features_activated": false,
+  "local_profile_installed": true,
+  "local_preflight": "Passed with existing named-profile credentials; no inference request",
+  "completed_by": "project owner",
+  "account_plan_type": "PAID",
+  "account_plan_status": "ACTIVE",
+  "latest_probe": "ergo-smoke-after-upgrade.json",
+  "latest_probe_result": "HTTP 400: Operation not allowed",
+  "model_authorization": "NOT_AUTHORIZED",
+  "evidence": "Owner-supplied upgrade completion screenshot plus official AWS MCP API recheck",
+  "bedrock_dialog_context": "The dialog was observed before the completed upgrade"
+}

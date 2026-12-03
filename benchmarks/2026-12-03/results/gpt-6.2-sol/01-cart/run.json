@@ -1,0 +1,24 @@
+{
+  "model_requested": "gpt-6.2-sol",
+  "task": "01-cart",
+  "reasoning_effort": "medium",
+  "transport": "Codex CLI",
+  "client_version": "codex-cli 0.173.0-alpha.4.1",
+  "response_mode": "single unassisted response",
+  "prompt_sha256": "1e80c19e831f83e9f0617747ea8a73adce68152b660960758f95e5c21908f9af",
+  "elapsed_seconds": 30.954,
+  "exit_code": 0,
+  "status": "completed",
+  "usage": {
+    "input_tokens": 17910,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1285,
+    "reasoning_output_tokens": 456
+  },
+  "tool_items": [],
+  "reported_stream_retry_warnings": 0,
+  "all_observed_item_types": [
+    "agent_message"
+  ]
+}

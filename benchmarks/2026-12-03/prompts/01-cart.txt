@@ -1,0 +1,18 @@
+Implement a correct Python 3 function quote_cart(items, coupon=None) in solution.py. Use only the standard library. Do not use tools, access files, browse, or ask questions. This is a single-response code-generation test. Return only one JSON object with a files array: {"files":[{"path":"solution.py","content":"COMPLETE PYTHON SOURCE"}]}. No Markdown fences.
+
+The current implementation below is broken. Replace it while preserving the function name and signature:
+def quote_cart(items, coupon=None):
+    subtotal = sum(round(float(i['price']) * i['quantity'] * 100) for i in items)
+    discount = round(subtotal * (coupon or 0) / 100)
+    return {'total_cents': subtotal - discount + (0 if subtotal >= 5000 else 499)}
+
+Contract:
+- items is a list of dictionaries. Each has a unique nonempty string sku, a price (string, int, float, or Decimal, but not bool), and quantity (int >= 1, but not bool). All invalid input must raise ValueError. Empty items is valid. Extra keys are ignored. Do not mutate input.
+- A price must parse as a finite nonnegative decimal. Convert with Decimal(str(price)), round each UNIT price to cents using ROUND_HALF_UP, then multiply by quantity. Reject negative values BEFORE rounding.
+- coupon is None or an integer percentage from 0 through 100; bool and other types are invalid.
+- subtotal_cents is the sum of line subtotals. discount_cents is the whole-cart percentage discount rounded HALF_UP to an integer cent.
+- Allocate that integer discount to lines proportionally to line subtotal: floor each exact share (discount_cents * line_subtotal / subtotal_cents), then give leftover cents to the largest fractional remainders. Break ties by sku lexicographically ascending. If subtotal is zero, every line discount is zero. Preserve original input order in the output.
+- Shipping is 0 for an empty cart. Otherwise it is 0 if the discounted subtotal is at least 5000 cents, or 499 cents if below 5000, including a nonempty cart discounted to zero.
+- Return exactly these keys: subtotal_cents, discount_cents, shipping_cents, total_cents, lines. All amounts must be Python ints. Each line has exactly sku, subtotal_cents, discount_cents, total_cents. Line total excludes shipping. The cart total equals sum(line totals) + shipping.
+
+Example: three one-cent lines in input order c,b,a with coupon=50 have subtotal=3, discount=2, shipping=499, total=500. Lines c,b,a get discount 0,1,1 respectively.

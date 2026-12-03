@@ -1,0 +1,36 @@
+{
+  "checked_at_date": "2026-12-03",
+  "profile": "amazon-ergo",
+  "region": "ap-southeast-2",
+  "model_id": "amazon.ergo-1.0",
+  "inference_profile": "global.amazon.ergo-1.0",
+  "model_lifecycle": "ACTIVE",
+  "plan": "FREE",
+  "plan_status": "ACTIVE",
+  "availability": {
+    "agreementAvailability": "AVAILABLE",
+    "authorizationStatus": "NOT_AUTHORIZED",
+    "entitlementAvailability": "AVAILABLE",
+    "regionAvailability": "AVAILABLE"
+  },
+  "inference_attempted": true,
+  "routing_exception_permission": "User authorized the Ergo smoke test on 2026-12-03",
+  "interpretation": "Both supported API routes rejected inference. The precise prerequisite remains unconfirmed; IAM simulation alone does not establish model authorization. No evidence yet establishes that an upgrade or advanced-features activation resolves this.",
+  "sources": [
+    "https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html",
+    "https://docs.aws.amazon.com/accounts/latest/reference/scps-and-rcps-for-projects.html",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+  ],
+  "iam_simulation": {
+    "bedrock:InvokeModel": "allowed",
+    "bedrock:InvokeModelWithResponseStream": "allowed",
+    "organizations_allowed": true,
+    "missing_context_values": [],
+    "scope": "Sydney inference profile, Sydney foundation model and global foundation model ARN; this is simulation, not actual inference."
+  },
+  "smoke_test_passed": false,
+  "inference_errors": {
+    "Converse": "ValidationException: Operation not allowed",
+    "Responses": "HTTP 400 validation_error: Operation not allowed"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "initial seeded rows",
+      "passed": true
+    },
+    {
+      "name": "initial budget",
+      "passed": true
+    },
+    {
+      "name": "initial spend",
+      "passed": true
+    },
+    {
+      "name": "initial remaining",
+      "passed": true
+    },
+    {
+      "name": "add and decimal arithmetic",
+      "passed": true
+    },
+    {
+      "name": "persistence on reload",
+      "passed": true
+    },
+    {
+      "name": "filter rows only",
+      "passed": true
+    },
+    {
+      "name": "delete filtered expense",
+      "passed": true
+    },
+    {
+      "name": "reset restores state and filter",
+      "passed": true
+    },
+    {
+      "name": "reject blank name",
+      "passed": true
+    },
+    {
+      "name": "reject zero amount",
+      "passed": true
+    },
+    {
+      "name": "reject negative amount",
+      "passed": true
+    },
+    {
+      "name": "reject three decimals",
+      "passed": true
+    },
+    {
+      "name": "name safely rendered as text",
+      "passed": true
+    },
+    {
+      "name": "over-budget arithmetic",
+      "passed": true
+    },
+    {
+      "name": "empty list remains empty after reload",
+      "passed": true
+    },
+    {
+      "name": "keyboard submission and trimmed name",
+      "passed": true
+    },
+    {
+      "name": "reject nonnumeric amount",
+      "passed": true
+    },
+    {
+      "name": "inputs have accessible labels",
+      "passed": true
+    },
+    {
+      "name": "no runtime JavaScript errors",
+      "passed": true
+    },
+    {
+      "name": "mobile has no horizontal overflow",
+      "passed": true
+    }
+  ]
+}

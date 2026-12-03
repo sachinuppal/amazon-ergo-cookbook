@@ -1,0 +1,11 @@
+{
+  "duplicate_dom_ids": [
+    "reset",
+    "spent",
+    "filter"
+  ],
+  "observed": "Initial desktop screenshot shows zero ledger rows and a blank total spent field.",
+  "cause": "getElementById resolves spent, filter and reset to earlier SVG symbols with duplicate IDs. Filtering sees an undefined value; the spent update and reset listener target the SVG symbols.",
+  "interpretation": "Multiple browser-check failures cascade from these shared DOM ID collisions; the score does not mean 17 independent defects.",
+  "output_modified": false
+}

@@ -1,0 +1,190 @@
+{
+  "passed": 46,
+  "total": 46,
+  "checks": [
+    {
+      "name": "empty cart",
+      "passed": true
+    },
+    {
+      "name": "ordinary quantity",
+      "passed": true
+    },
+    {
+      "name": "round unit before quantity",
+      "passed": true
+    },
+    {
+      "name": "half-cent discount rounds up",
+      "passed": true
+    },
+    {
+      "name": "free shipping exact threshold",
+      "passed": true
+    },
+    {
+      "name": "shipping threshold after coupon",
+      "passed": true
+    },
+    {
+      "name": "threshold after rounded discount",
+      "passed": true
+    },
+    {
+      "name": "lexical allocation tie",
+      "passed": true
+    },
+    {
+      "name": "largest remainder unequal lines",
+      "passed": true
+    },
+    {
+      "name": "nonempty zero-priced cart shipping",
+      "passed": true
+    },
+    {
+      "name": "zero line proportional allocation",
+      "passed": true
+    },
+    {
+      "name": "full discount keeps shipping",
+      "passed": true
+    },
+    {
+      "name": "float is decimalized",
+      "passed": true
+    },
+    {
+      "name": "Decimal accepted",
+      "passed": true
+    },
+    {
+      "name": "extra input keys ignored",
+      "passed": true
+    },
+    {
+      "name": "zero coupon",
+      "passed": true
+    },
+    {
+      "name": "discount allocation to smallest remainder not allowed",
+      "passed": true
+    },
+    {
+      "name": "negative zero is nonnegative",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity 0",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity -1",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity True",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity 1.1",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity '2'",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity None",
+      "passed": true
+    },
+    {
+      "name": "invalid price '-0.001'",
+      "passed": true
+    },
+    {
+      "name": "invalid price 'NaN'",
+      "passed": true
+    },
+    {
+      "name": "invalid price 'Infinity'",
+      "passed": true
+    },
+    {
+      "name": "invalid price '-Infinity'",
+      "passed": true
+    },
+    {
+      "name": "invalid price True",
+      "passed": true
+    },
+    {
+      "name": "invalid price {}",
+      "passed": true
+    },
+    {
+      "name": "invalid price None",
+      "passed": true
+    },
+    {
+      "name": "invalid price 'abc'",
+      "passed": true
+    },
+    {
+      "name": "invalid coupon True",
+      "passed": true
+    },
+    {
+      "name": "invalid coupon False",
+      "passed": true
+    },
+    {
+      "name": "invalid coupon 101",
+      "passed": true
+    },
+    {
+      "name": "invalid coupon -1",
+      "passed": true
+    },
+    {
+      "name": "invalid coupon 12.0",
+      "passed": true
+    },
+    {
+      "name": "invalid coupon '10'",
+      "passed": true
+    },
+    {
+      "name": "invalid coupon even for empty cart",
+      "passed": true
+    },
+    {
+      "name": "empty sku",
+      "passed": true
+    },
+    {
+      "name": "numeric sku",
+      "passed": true
+    },
+    {
+      "name": "duplicate sku",
+      "passed": true
+    },
+    {
+      "name": "missing quantity",
+      "passed": true
+    },
+    {
+      "name": "list entry is not a dictionary",
+      "passed": true
+    },
+    {
+      "name": "items must be list",
+      "passed": true
+    },
+    {
+      "name": "items cannot be None",
+      "passed": true
+    }
+  ]
+}

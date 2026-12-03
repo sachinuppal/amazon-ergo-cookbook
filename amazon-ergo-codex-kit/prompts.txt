@@ -1,0 +1,24 @@
+PROMPT 1 - PREPARE THE CONNECTION (use in an already working Codex session)
+
+Use $amazon-ergo-setup to prepare Amazon Ergo in Codex CLI. Inspect my operating system, installed Codex version and existing configuration. Use a separate ergo profile and preserve my default model. Follow the included official-source reference. Use my confirmed selected Region and named AWS profile; this recording uses ap-southeast-2, amazon-ergo and global.amazon.ergo-1.0. Verify the AWS project and plan first. If Bedrock displays a paid-plan gate, prepare the upgrade review and request approval before accepting billing. Perform local setup and checks. Prefer browser login and the in-memory token wrapper. If a console key is needed, tell me when to enter it privately; never ask me to paste it into chat. Stop before the first live model request and show its purpose and expected billing basis.
+
+PROMPT 2 - TEXT AND LOCAL TOOL VERIFICATION (use after launching the Ergo profile)
+
+Reply with exactly ERGO_OK.
+
+Then, in a separate turn:
+Read TASK.md in this folder using a local file tool. State the exact sample transaction count and total specified there. Do not modify files or access the network.
+
+PROMPT 3 - THE CODING DEMO (use in a new workspace-write Ergo session)
+
+Implement the expense-summary CLI specified in TASK.md using only the Python standard library. Keep transactions.csv and test_acceptance.py unchanged. Create expenses.py, run the supplied acceptance tests, fix failures in your implementation, and generate summary.json from the sample CSV. Inspect the JSON. Report the test result, totals, and changed files. Do not install packages or access the network.
+
+PROMPT 4 - DIAGNOSE A FAILED CONNECTION
+
+Use $amazon-ergo-setup to diagnose this failed connection. Check the CLI version, selected profile, region alignment, nonsecret provider settings and sanitized error status. Never print environment-variable values or credential files. Explain the smallest fix supported by the evidence. Do not retry model requests while an unchanged credential, permission or quota problem remains unresolved.
+
+PROMPT 5 - SWITCH BACK AND CLEAN UP
+
+Help me leave the Ergo tutorial setup. Identify the exact profile and skill installed for it. Show how to launch my normal Codex configuration again, unset this shell's demo credential and restore my prior region if needed. Remove only tutorial files I explicitly select; preserve existing configuration and project work. Explain any AWS-side revocation still needed for a long-term demo key.
+
+NOTE: A skill helps an already working Codex session perform setup. It does not itself provide model access, an AWS account or a credential. Manual guidebook steps remain usable without invoking the skill.

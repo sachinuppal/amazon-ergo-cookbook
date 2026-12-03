@@ -1,0 +1,24 @@
+name: Setup or access problem
+description: Report a reproducible setup failure with sanitized evidence.
+title: "[Setup] "
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Codex/AWS CLI versions, selected Region and experience. Do not include account IDs or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and expected result
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual result and date
+      description: Exact sanitized error and which gate failed. Exclude private logs, billing screens and callback URLs.
+    validations:
+      required: true

@@ -1,0 +1,24 @@
+{
+  "model_requested": "gpt-6.2-sol",
+  "task": "02-ledger",
+  "reasoning_effort": "medium",
+  "transport": "Codex CLI",
+  "client_version": "codex-cli 0.173.0-alpha.4.1",
+  "response_mode": "single unassisted response",
+  "prompt_sha256": "1ae0d89e9a40d858865dc396d63774e4ba4899aea94f29e2c482d6925872e75c",
+  "elapsed_seconds": 12.343,
+  "exit_code": 0,
+  "status": "completed",
+  "usage": {
+    "input_tokens": 18980,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 315,
+    "reasoning_output_tokens": 108
+  },
+  "tool_items": [],
+  "reported_stream_retry_warnings": 0,
+  "all_observed_item_types": [
+    "agent_message"
+  ]
+}
