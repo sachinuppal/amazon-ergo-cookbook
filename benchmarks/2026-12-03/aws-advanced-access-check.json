@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "record_type": "Sanitized observations from official AWS MCP reads and live Chrome console review; not a new inference attempt",
+  "project_profile": "amazon-ergo",
+  "selected_region": "ap-southeast-2",
+  "account_plan_type": "PAID",
+  "account_plan_status": "ACTIVE",
+  "model_id": "amazon.ergo-1.0",
+  "inference_profile_id": "global.amazon.ergo-1.0",
+  "inference_profile_status": "ACTIVE",
+  "model_authorization": "NOT_AUTHORIZED",
+  "agreement": "AVAILABLE",
+  "entitlement": "AVAILABLE",
+  "region_availability": "AVAILABLE",
+  "quota": {
+    "service_code": "bedrock",
+    "quota_code": "L-A0973153",
+    "name": "Global cross-region model inference tokens per minute for Amazon Ergo 1.0",
+    "applied_value": 0,
+    "aws_default_value": 10000000,
+    "adjustable": true
+  },
+  "bedrock_dialog": "Activate advanced features to access this service.",
+  "activation_url": "https://settings.aws.com/projects/activate-advanced",
+  "activation_review": {
+    "reversible": false,
+    "spend_limits_deleted": true,
+    "organization_security_management_transferred_to_owner": true,
+    "management_email_verification_required": true
+  },
+  "advanced_features_activated": false,
+  "activation_approval": "pending owner decision",
+  "new_inference_attempt": false,
+  "support_request_sent": false,
+  "conclusion": "The console explicitly requires advanced features. This establishes a service gate, not proof that activation will also resolve the zero quota or model authorization. Recheck after an approved change, then make one bounded probe.",
+  "sources": [
+    "https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html",
+    "https://repost.aws/knowledge-center/bedrock-invokemodel-api-error"
+  ]
+}

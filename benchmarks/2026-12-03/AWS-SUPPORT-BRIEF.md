@@ -2,7 +2,7 @@
 
 Prepared 3 December 2026. This is a draft for the project owner; it has not been sent.
 
-Please investigate why Amazon Ergo inference is rejected for this project, and identify the exact model-authorization or service prerequisite that is missing. A completed paid-plan upgrade did not resolve the latest probe. We have not established whether any additional eligibility, model-authorization or feature prerequisite is missing.
+Please investigate the relationship between the new-experience advanced-features gate and Amazon Ergo's zero applied quota for this project. A paid-plan upgrade did not resolve inference. The Bedrock console now explicitly requires advanced features, but we have not activated them because that irreversible transition deletes spending controls. Is activation required for Ergo in this project, and would any additional service-side restriction remain afterward?
 
 - Experience: new AWS experience; now PAID / ACTIVE, confirmed by GetAccountPlanState after the owner completed the upgrade.
 - Local profile: amazon-ergo. Browser sign-in and STS identity verification succeeded.
@@ -41,3 +41,13 @@ Chrome originally showed a paid-plan requirement for Bedrock. The owner subseque
 One fresh Responses request returned HTTP 400, type invalid_request_error, code validation_error, message Operation not allowed. Request ID: [request ID retained privately]. No model output or token usage was returned. Sanitized evidence: ergo-smoke-after-upgrade.json. Prior probes are preserved separately.
 
 Please investigate the remaining authorization prerequisite; the paid-plan upgrade is already complete. No support message has been sent.
+
+## Later console and quota check (3 December 2026)
+
+- Live Bedrock console: `Activate advanced features to access this service.`
+- Service Quotas: `L-A0973153`, global cross-region model inference tokens/minute for Amazon Ergo 1.0; applied value **0**, AWS default **10,000,000**, adjustable **true**.
+- Project still PAID / ACTIVE; model authorization still NOT_AUTHORIZED.
+- Activation review says the change is irreversible, deletes spend limits and transfers organization/security management. The owner decision is pending. No verification code or activation request has been submitted.
+- No further inference request was sent while this prerequisite remained unchanged.
+
+Please distinguish the experience gate from a separate account-security restriction or quota-allocation issue. AWS's [troubleshooting article](https://repost.aws/knowledge-center/bedrock-invokemodel-api-error) describes `Operation not allowed` and zero quotas as possible symptoms of restrictions that need AWS Support. We are asking for diagnosis, not requesting a blanket permission increase. Private project and request identifiers can be supplied through the authenticated support channel if the owner chooses to send this draft.

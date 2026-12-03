@@ -2,7 +2,7 @@
 
 ## A practical guide from first connection to a tested coding task
 
-**Free companion guide | Prepared for Sachin Uppal | Edition 1.2**
+**Free companion guide | Prepared for Sachin Uppal | Edition 1.3**
 
 **Reference date: 3 December 2026.** Main walkthrough: Codex CLI on macOS or Linux. Windows PowerShell instructions are included. The helpers require Python 3.11 or newer. The named profile format requires Codex CLI 0.134.0 or newer; the local client inspected for this edition was 0.144.6.
 
@@ -19,7 +19,7 @@ By the end, you will have a separate Ergo profile, a successful connection check
 5. Run a coding demo and inspect real test results.
 6. Install the reusable skill, troubleshoot and clean up.
 
-**Evidence boundary:** AWS browser login and toolkit access have been verified. Real Ergo API probes failed with `Operation not allowed`; Chrome identified a paid-plan requirement. The owner subsequently completed the upgrade with a US$20 monthly spend limit. AWS now reports PAID / ACTIVE, but a fresh Responses probe still returned HTTP 400 Operation not allowed and model authorization remains NOT_AUTHORIZED. No successful Ergo generation is claimed in this edition. The local helper tests use mocked responses. Record your own result using the final worksheet.
+**Evidence boundary:** AWS browser login and toolkit access have been verified. Real Ergo API probes failed with `Operation not allowed`; Chrome identified a paid-plan requirement. The owner subsequently completed the upgrade with a US$20 monthly spend limit. AWS now reports PAID / ACTIVE, but a fresh Responses probe still returned HTTP 400 Operation not allowed and model authorization remains NOT_AUTHORIZED. A later live console check explicitly required advanced features and the applied Ergo quota was zero. That irreversible activation removes spend limits; an informed owner decision is pending. No successful Ergo generation is claimed in this edition. The local helper tests use mocked responses. Record your own result using the final worksheet.
 
 <!-- pagebreak -->
 
@@ -135,6 +135,8 @@ Choose your project card on the AWS sign-in page. When credential sharing succee
 In this setup, Bedrock displayed **“Upgrade to paid plan to access this service.”** Its API error alone was the generic `Operation not allowed`. If the console shows this gate, use AWS Settings > Billing > Upgrade and review the current terms. The observed flow retained credits, had no upfront upgrade fee, and offered a minimum **US$20 monthly spend limit before tax**. That limit is not a subscription fee. Optional controls can pause resources; review their effect before enabling them.
 
 The final **Upgrade account** button accepts monthly pay-as-you-go billing. Approve that specific commitment before an assistant clicks it, and enter any required payment details privately. Verify the resulting plan state before retrying one small inference request. Do not activate Advanced Features for this gate; it is a separate change.
+
+If a later paid-plan console explicitly requires advanced features, review that separate activation carefully. The observed flow deletes spend limits, transfers organization/security management and cannot be reversed. Get informed owner approval before submitting it. Recheck authorization and the applied quota afterward; activation is not proof of successful inference. See the [AWS activation documentation](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html).
 
 The reusable skill includes the complete decision path in `references/aws-project-setup.md`. A paid-plan review page is not proof of a completed upgrade, and an upgrade is not proof that all model authorization issues are fixed.
 

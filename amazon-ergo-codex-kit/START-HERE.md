@@ -2,7 +2,7 @@
 
 Learn to connect **Codex CLI to Amazon Ergo through Amazon Bedrock**, then prove it can edit files and run a small coding task.
 
-Prepared for Sachin Uppal. Edition 1.2, 3 December 2026. The guide and templates are free to share; AWS model usage is billed to your own project. This is an independent educational kit, not an official Amazon or OpenAI publication.
+Prepared for Sachin Uppal. Edition 1.3, 3 December 2026. The guide and templates are free to share; AWS model usage is billed to your own project. This is an independent educational kit, not an official Amazon or OpenAI publication.
 
 ## Open these first
 
@@ -16,7 +16,7 @@ The Markdown files are editable sources for the PDFs. Keep the skill's `referenc
 
 **New AWS experience:** start with `skill/amazon-ergo-setup/references/aws-project-setup.md`. It covers Agent Toolkit, browser login, selected Region, the observed paid-plan gate, spending controls and the preferred in-memory token wrapper. The example Region is Sydney; use your project's confirmed selected Region.
 
-**Current evidence:** login and AWS MCP work; the console requires a paid plan for Bedrock. The owner completed the upgrade; AWS reports PAID / ACTIVE. A fresh Ergo probe still returned Operation not allowed and model authorization remains NOT_AUTHORIZED. A successful Ergo response and the three Ergo experiment outputs remain unverified.
+**Current evidence:** login and AWS MCP work; the original console gate required a paid plan for Bedrock. The owner completed the upgrade; AWS reports PAID / ACTIVE. A fresh Ergo probe still returned Operation not allowed and model authorization remains NOT_AUTHORIZED. The later console check now requires advanced features and shows a zero applied Ergo quota. Activation is irreversible and removes spend limits; an owner decision is pending. A successful Ergo response and the three Ergo experiment outputs remain unverified.
 
 ## Fast path
 

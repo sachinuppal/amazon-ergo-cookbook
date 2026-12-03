@@ -7,7 +7,7 @@
 
 An independent learning resource by **Sachin Uppal**. Includes an installable Codex skill, a detailed guidebook, a video production plan, small coding tasks, recorded experiments and a sourced content roadmap. Learning materials are free to reuse under [REUSE.txt](REUSE.txt); AWS inference and hosting have their own costs and terms.
 
-> **Honest status · 3 December 2026:** local setup checks pass and the AWS project is Paid / Active. The post-upgrade Ergo probe still returns `Operation not allowed`, with model authorization `NOT_AUTHORIZED`. Ergo experiments are **not run**. Six GPT comparison outputs are available. [Read the evidence](SETUP-STATUS.md).
+> **Honest status · 3 December 2026:** the AWS project is Paid / Active, but Bedrock now explicitly requires advanced features and Ergo's applied quota is zero. Activation is irreversible and removes spend limits; an owner decision is pending. Ergo experiments are **not run**. Six GPT comparison outputs and a tested Ergo runner are available. [Read the evidence](SETUP-STATUS.md).
 
 ## Start here
 

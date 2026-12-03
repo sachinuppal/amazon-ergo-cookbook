@@ -13,4 +13,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s amazon-ergo-codex-kit/tests -v
+      - run: python -m unittest discover -s benchmarks/2026-12-03/tests -v
       - run: python tools/check_repository.py

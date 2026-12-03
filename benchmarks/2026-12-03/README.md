@@ -49,3 +49,21 @@ The browser grader writes screenshots beside its input. To preserve published ev
 For a new Ergo probe, use the tested helpers in `../../amazon-ergo-codex-kit/skill/amazon-ergo-setup/` rather than the one-off historical smoke harness. Follow the named-profile wrapper instructions there. `aws-access-check.json` records the earlier FREE-plan observation; `aws-console-access-check.json` and `ergo-smoke-after-upgrade.json` record the later paid-plan check. The historical failure is not the current plan state.
 
 The public release changes only script dependency discovery and documentation, not the six model responses, generated artifacts, grades or screenshots. `manifest.json` hashes this public edition. The original model data are unchanged.
+
+## Later access diagnosis and prepared Ergo execution
+
+The subsequent console check explicitly requires advanced features. Applied Ergo quota `L-A0973153` is 0 despite an AWS default of 10,000,000 tokens/minute. See [the sanitized record](aws-advanced-access-check.json). An informed owner decision is pending because activation is irreversible and removes spend limits. This is a service-access blocker, not a model-quality result. No new billable inference attempt was made during this check.
+
+After the owner-approved prerequisite is resolved and the kit's bounded smoke test passes, run the prepared Ergo harness from this benchmark directory:
+
+```sh
+python3 scripts/run_ergo.py
+uv run --with boto3 --with 'botocore[crt]' --with aws-bedrock-token-generator python ../../amazon-ergo-codex-kit/skill/amazon-ergo-setup/scripts/with_aws_login.py --aws-profile amazon-ergo --region ap-southeast-2 -- python scripts/run_ergo.py --live
+python3 scripts/report.py
+```
+
+The first command is a dry run. The live command sends at most three requests sequentially and stops on the first failure. It uses the exact existing prompts, medium reasoning, no tools or extra system prompt, a 32,768-token output ceiling, a 300-second timeout and no automatic retries. The higher output ceiling allows for both reasoning and generated code. It differs from the GPT client-managed output limit and must be disclosed. At the model card's Global output rate of $3/million, three completely used output allowances total about $0.295, plus input tokens; this is an estimate, not a bill or project spend cap.
+
+`--task 01-cart`, `--task 02-ledger` or `--task 03-interface` selects one request. Existing evidence is never overwritten. An incomplete or failed run stops subsequent execution and is preserved; use a new dated benchmark for an intentionally separate retry. The wrapper uses the explicitly named profile and never prints the bearer token. Review generated code before executing the graders. `report.py` grades completed outputs using the same fixed criteria and retains existing GPT grades.
+
+Run the offline evidence-safety tests with `python3 -m unittest discover -s tests -v`. These tests use synthetic responses and are not Ergo measurements.

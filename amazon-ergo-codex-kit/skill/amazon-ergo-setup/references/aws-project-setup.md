@@ -45,6 +45,14 @@ If this exact gate appears, open **Upgrade to paid**, then review the actual flo
 
 Do not recommend **Activate advanced features** for this gate. It is a separate change with broader effects. Follow current AWS documentation and obtain informed approval only if a later, specific restriction actually requires it.
 
+### When the paid console explicitly requires advanced features
+
+In the later live check, the Bedrock dialog changed to **“Activate advanced features to access this service.”** This is a distinct prerequisite. Open **AWS Settings > Projects > Activate advanced features** and inspect the current review. The observed form explained that activation cannot be reversed, deletes spend limits, and transfers organization and security administration to the owner. It required a team name and verification of a management-account email. Consult the [activation documentation](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html).
+
+Get the owner's informed approval for these specific consequences before submitting activation. A previous paid-plan upgrade or a general request to fix access is not consent to remove spending controls. Prepare local configuration and the benchmark runner while waiting. Never publish the email, verification code or personal review screenshots. After activation is actually complete, recheck the console, identity, permissions and applied quota; the old managed-experience assumptions may no longer describe the project. Keep Regional resources in the learner's chosen Region unless they explicitly request a change.
+
+In this case, applied quota `L-A0973153` (global Ergo tokens per minute) was **0**, although its AWS default was **10,000,000**. These are different values. AWS's [invocation troubleshooting](https://repost.aws/knowledge-center/bedrock-invokemodel-api-error) identifies service-side restrictions as a possible explanation for `Operation not allowed` and zero applied quotas. If this persists after the explicit prerequisite is resolved, prepare the quota and error evidence for AWS Support; broadening IAM policies cannot be assumed to fix it. A support draft still needs the user's instruction before sending.
+
 ## 4. Check model access without guessing
 
 Read the current [Ergo model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) and [coding tools guide](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html). In Sydney the checked model was `amazon.ergo-1.0`, with an active `global.amazon.ergo-1.0` inference profile. The bare model is not an in-Region invocation route. Global routing can process outside the source Region; tell the learner what route is selected and respect their data restrictions.
@@ -95,3 +103,5 @@ For the three-model video comparison, reuse the fixed prompts and graders in `be
 ## Observed state for this edition
 
 The original project was authenticated and the AWS MCP worked. Both Converse and Responses returned `Operation not allowed`; model availability showed `NOT_AUTHORIZED` despite an allowing IAM simulation. Chrome then displayed the paid-plan gate. The owner then completed the upgrade with a US$20 monthly spend limit and no early cost controls. AWS reported PAID / ACTIVE, but one fresh Responses probe still returned HTTP 400 Operation not allowed and authorization remained NOT_AUTHORIZED. The upgrade is complete; successful Ergo generation remains unverified.
+
+A subsequent live console review explicitly required advanced features and the API exposed a zero applied Ergo quota. Activation is awaiting an informed owner decision. No further inference was attempted without a prerequisite change. This observation does not establish that every new-experience project has the same restriction.

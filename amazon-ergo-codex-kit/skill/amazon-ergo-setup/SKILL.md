@@ -23,6 +23,8 @@ Set up Agent Toolkit from its official setup instructions when needed, preservin
 
 For a console message requiring a paid plan, inspect the upgrade review and spending controls. Get specific approval before accepting pay-as-you-go billing. Do not activate Advanced Features as a routine workaround. Keep a blocked setup report while approval or authentication is pending; continue independent local preparation.
 
+If a paid project's console explicitly requires advanced features, follow the separate activation branch in the project reference. Review its irreversible changes and deleted spend limits with the owner before activation. Check applied model quotas as well as model availability; a nonzero AWS default does not mean the project has usable capacity. Do not promise activation resolves every quota or authorization restriction.
+
 Use the custom provider ID `bedrock-runtime` from AWS's Ergo guide. OpenAI's separately documented built-in `amazon-bedrock-runtime` picker lists OpenAI models; do not assume it exposes Ergo. The verified walkthrough is for the CLI. A desktop or IDE request needs separate compatibility verification.
 
 ## Prepare local configuration

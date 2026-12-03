@@ -16,6 +16,11 @@ if not smoke_path.exists():smoke_path=ROOT/'ergo-smoke-responses.json'
 smoke=json.loads(smoke_path.read_text()) if smoke_path.exists() else None
 ergo_access_failed=bool(smoke and not smoke.get('smoke_test_passed'))
 ergo_note=('The owner completed the paid-plan upgrade with a US$20 monthly spend limit; AWS reports PAID / ACTIVE. The fresh Responses smoke test still returned HTTP 400 Operation not allowed, and model availability remains NOT_AUTHORIZED. Ergo has produced no benchmark output and has no quality score. Earlier failures remain preserved separately.' if ergo_access_failed and smoke_path.name=='ergo-smoke-after-upgrade.json' else 'Ergo access remains unverified. See the dated smoke-test records and current setup status; a successful sign-in or plan change alone does not prove model invocation.')
+access_path=ROOT/'aws-advanced-access-check.json'
+if access_path.exists():
+    access=json.loads(access_path.read_text())
+    if not access.get('advanced_features_activated'):
+        ergo_note=('The project is PAID / ACTIVE, but the live Bedrock console now explicitly requires advanced features. Ergo authorization is NOT_AUTHORIZED and its applied global token quota is zero (AWS default: 10,000,000 per minute). Activation is irreversible and removes spend limits; the owner decision is pending. No new inference request was sent with these prerequisites unresolved. Ergo has no benchmark output or quality score. See aws-advanced-access-check.json; historical probes remain preserved.')
 rows=[]
 for task,(title,filename,grader) in TASKS.items():
     for model in MODELS:
@@ -25,7 +30,9 @@ for task,(title,filename,grader) in TASKS.items():
             row['status']='not_run_access_error'
         if (p/'run.json').exists():
             run=json.loads((p/'run.json').read_text())
-            row.update(status=run['status'],elapsed_seconds=run['elapsed_seconds'],usage=run.get('usage'))
+            row.update(status=run['status'],usage=run.get('usage'))
+            if isinstance(run.get('elapsed_seconds'),(int,float)):
+                row['elapsed_seconds']=run['elapsed_seconds']
             if run['status']=='completed':
                 if not (p/'grade.json').exists():
                     command=([sys.executable,'-I'] if grader.endswith('.py') else ['node'])
@@ -39,6 +46,10 @@ for task,(title,filename,grader) in TASKS.items():
                     grade=json.loads((p/'grade.json').read_text())
                     row.update(passed=grade['passed'],total=grade['total'],failures=[c for c in grade['checks'] if not c['passed']])
         rows.append(row)
+
+ergo_rows=[r for r in rows if r['model']=='amazon-ergo-1.0']
+if any(r['status']=='completed' for r in ergo_rows):
+    ergo_note=f"Ergo produced {sum(r['status']=='completed' for r in ergo_rows)} completed benchmark outputs. The table reports each task separately; earlier access failures are historical. See run.json beside each output for exact model, transport, settings and usage."
 
 (ROOT/'results-summary.json').write_text(json.dumps(rows,indent=2))
 md=['# Recorded comparison results','',
@@ -63,7 +74,8 @@ cards=[]
 for task,(title,_,_) in TASKS.items():
     cells=[]
     for r in [x for x in rows if x['task']==task]:
-        score=f"{r['passed']}<span>/{r['total']}</span>" if r['passed'] is not None else ('Not run' if r['status']=='not_run_access_error' else 'Pending')
+        status_labels={'not_run_access_error':'Not run','request_failed':'Request failed','incomplete':'Incomplete','invalid_output':'Invalid output','grading_error':'Grading error','started':'Unfinished'}
+        score=f"{r['passed']}<span>/{r['total']}</span>" if r['passed'] is not None else status_labels.get(r['status'],'Pending')
         time=f"{r['elapsed_seconds']:.1f}s observed" if 'elapsed_seconds' in r else ('Smoke test: Operation not allowed' if r['status']=='not_run_access_error' else 'Awaiting model access')
         image=''
         pic=ROOT/'results'/r['model']/task/'desktop.png'
@@ -83,7 +95,6 @@ for task,(title,_,_) in TASKS.items():
 page='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three models. Three practical tests.</title>
 <style>body{margin:0;background:#f4f2eb;color:#192924;font:16px/1.6 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:48px 32px}h1{font-size:clamp(40px,6vw,76px);line-height:1.03;letter-spacing:-3px;max-width:900px;margin:14px 0 26px}h2{font-size:32px;letter-spacing:-1px;margin:8px 0 24px}h3{font-size:21px;margin:0 0 12px}.intro{max-width:850px;color:#52615a}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#347c57}section{margin-top:64px;border-top:1px solid #cbd3ca;padding-top:30px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}article{background:#fff;border:1px solid #d8ded6;border-radius:18px;padding:24px;overflow:hidden}.score{font-size:52px;font-weight:750;line-height:1.2}.score span{font-size:25px;color:#8a968e}article p{font-size:14px;color:#627168}img{display:block;width:100%;border:1px solid #ddd;border-radius:8px}a{color:#216442}details{margin-top:20px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:24px;background:#e9ece5;border-radius:12px;font:13px/1.6 monospace}.notice{background:#e3eadc;padding:20px 24px;border-radius:12px;max-width:900px;margin-top:26px}footer{margin-top:60px;font-size:13px;color:#627168}@media(max-width:850px){main{padding:24px 18px}.grid{grid-template-columns:1fr}h1{letter-spacing:-1px}}</style>
 <main><div class="eyebrow">CODEX MODEL LAB · 03 DECEMBER 2026</div><h1>Three models.<br>Three practical tests.</h1><p class="intro">Exact prompts, recorded outputs and independent functional checks. One response each. No tool use. No repair turns. A small demonstration, not a universal model ranking.</p><div class="notice">Ergo is pending routing permission and successful model access. AWS sign-in succeeded; inference access is a separate check. Pending is not a performance score.</div>'''+''.join(cards)+'''<footer>Latency includes client and service overhead. Do not interpret these single observations as controlled speed measurements. API token costs and subscription usage are not directly comparable. <a href="README.md">Methodology</a> · <a href="RESULTS.md">Results</a></footer></main></html>'''
-if ergo_access_failed:
-    page=page.replace('Ergo is pending routing permission and successful model access. AWS sign-in succeeded; inference access is a separate check. Pending is not a performance score.',html.escape(ergo_note))
+page=page.replace('Ergo is pending routing permission and successful model access. AWS sign-in succeeded; inference access is a separate check. Pending is not a performance score.',html.escape(ergo_note))
 (ROOT/'comparison.html').write_text(page)
 print(json.dumps(rows,indent=2))

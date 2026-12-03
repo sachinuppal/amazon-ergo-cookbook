@@ -2,7 +2,7 @@
 
 ## From preparation to recording and a free public giveaway
 
-**Prepared for Sachin Uppal | Edition 1.2 | 3 December 2026**
+**Prepared for Sachin Uppal | Edition 1.3 | 3 December 2026**
 
 Produce an approximately **26-minute English screen-recorded tutorial** showing how to use Codex to prepare an Amazon Ergo connection, then use Ergo inside Codex CLI to complete a small coding task. The audience is developers and technically curious beginners who can use a terminal but have not configured an alternative model provider.
 
@@ -24,13 +24,13 @@ One main video, one short teaser cut from the real recording, a thumbnail, capti
 
 ## Verified access troubleshooting segment
 
-Current recording status: the owner completed the paid-plan upgrade, but the fresh Ergo probe still returned Operation not allowed and model authorization remains NOT_AUTHORIZED. Film the “working Ergo” opening only after the live API, Codex route and local tool checks actually pass. Six GPT comparison outputs already exist; Ergo remains unscored until real outputs are captured.
+Current recording status: the owner completed the paid-plan upgrade, but the fresh Ergo probe still returned Operation not allowed and model authorization remains NOT_AUTHORIZED. Film the “working Ergo” opening only after the live API, Codex route and local tool checks actually pass. A later console check explicitly requires advanced features, and the applied Ergo quota is zero. Activation would permanently remove spend limits and is awaiting an informed owner decision. Six GPT comparison outputs already exist; Ergo remains unscored until real outputs are captured.
 
 Add a 3-4 minute chapter before the first model call. Show the Agent Toolkit banner, named-profile login, correct project selection, credential-sharing success, and the Bedrock console's paid-plan gate. Blur identity details and exclude the OAuth callback address entirely.
 
 Narration: “My AWS login worked, but the model request returned Operation not allowed. Opening Bedrock in the same project showed the missing prerequisite: a paid plan. The upgrade screen keeps existing credits and has no upfront fee; usage is billed monthly. I selected the smallest available spend limit, twenty US dollars before tax. This is a spending ceiling, not a monthly subscription charge.”
 
-Pause for the owner's billing decision and any private payment entry. Show the resulting plan state only after the upgrade actually completes. Re-run one bounded probe, then verify Codex status and a local file read. If the probe still fails, show the actual remaining error and keep the result pending. Do not claim that an IAM simulation or plan upgrade alone proves inference works.
+Pause for the owner's billing decision and any private payment entry. Show the resulting plan state only after the upgrade actually completes. Re-run one bounded probe, then verify Codex status and a local file read. If the probe still fails, show the actual remaining error and keep the result pending. Do not claim that an IAM simulation or plan upgrade alone proves inference works. If the subsequent console explicitly requires advanced features, explain the irreversible change and loss of spend limits before any owner-approved activation. Show its actual outcome and a fresh probe; do not promise it also fixes the zero quota.
 
 Use `with_aws_login.py` as the preferred route for this project; it derives the token in memory. Keep the console-key chapter as an optional alternative. All Sydney commands are examples for this project's selected Region; viewers must confirm their own.
 
