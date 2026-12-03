@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — documented-route verification
+## Unreleased — post-activation verification
+
+The owner completed Advanced Features activation. Reopening the same project removed the Bedrock console gate, but a fresh bounded probe still returned HTTP 400 with NOT_AUTHORIZED and applied quota 0. The old plan API returned ResourceNotFoundException. Added sanitized evidence and a proposed quota request; all original model outputs remain unchanged.
+
+## Earlier source correction — documented-route verification
 
 Corrected the earlier inference that Advanced Features was a proven prerequisite. The console message conflicts with AWS’s supported-service and Region guidance; model eligibility and quota require clarification. One user-requested Responses verification returned HTTP 400, with fresh NOT_AUTHORIZED and applied quota 0 reads. Added a reproducible test guide, preserved previous evidence and all six GPT outputs. v0.1.1 PDF/ZIP assets remain historical and are superseded by current source guidance.
 

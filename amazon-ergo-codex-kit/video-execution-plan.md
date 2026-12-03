@@ -24,7 +24,7 @@ One main video, one short teaser cut from the real recording, a thumbnail, capti
 
 ## Verified access troubleshooting segment
 
-Current recording status: The project is PAID / ACTIVE. A new request through AWS’s documented Responses route returned HTTP 400; model authorization remains NOT_AUTHORIZED and applied Ergo quota remains 0. The helper did not capture this attempt’s error body. A previous console message requested Advanced Features, but AWS documentation lists Bedrock as supported in the new experience. Activation is not an established remedy. Ergo has no benchmark output or quality score. Film a working Ergo opening only after API access, Codex routing and local tool checks pass. Six GPT comparison outputs are preserved.
+Current recording status: The owner activated Advanced Features. A fresh console session now opens Bedrock without the previous service gate. Ergo still reports NOT_AUTHORIZED and applied quota 0; one post-activation Responses request returned HTTP 400 with no captured error body. The old plan-status API now returns ResourceNotFoundException (Missing data), so its earlier Paid / Active result is historical. Ergo has no benchmark output or quality score. Film a working Ergo opening only after API access, Codex routing and local tool checks pass. Six GPT comparison outputs are preserved.
 
 Add a 3-4 minute chapter before the first model call. Show the Agent Toolkit banner, named-profile login, correct project selection, credential-sharing success, and the Bedrock console's paid-plan gate. Blur identity details and exclude the OAuth callback address entirely.
 

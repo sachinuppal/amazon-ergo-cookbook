@@ -19,7 +19,7 @@ By the end, you will have a separate Ergo profile, a successful connection check
 5. Run a coding demo and inspect real test results.
 6. Install the reusable skill, troubleshoot and clean up.
 
-**Evidence boundary:** The project is PAID / ACTIVE. A new request through AWS’s documented Responses route returned HTTP 400; model authorization remains NOT_AUTHORIZED and applied Ergo quota remains 0. The helper did not capture this attempt’s error body. A previous console message requested Advanced Features, but AWS documentation lists Bedrock as supported in the new experience. Activation is not an established remedy. Ergo has no benchmark output or quality score. AWS login and toolkit identity access work. Advanced Features remains inactive. Local helper tests use mocked responses; a successful model generation is not claimed.
+**Evidence boundary:** The owner activated Advanced Features. A fresh console session now opens Bedrock without the previous service gate. Ergo still reports NOT_AUTHORIZED and applied quota 0; one post-activation Responses request returned HTTP 400 with no captured error body. The old plan-status API now returns ResourceNotFoundException (Missing data), so its earlier Paid / Active result is historical. Ergo has no benchmark output or quality score. Local helper tests use mocked responses. Do not assume that the old managed spend limit or plan-status API remains applicable after activation.
 
 <!-- pagebreak -->
 

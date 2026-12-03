@@ -11,7 +11,8 @@ LABELS={'amazon-ergo-1.0':'Amazon Ergo 1.0','gpt-6.2-astra':'GPT-6.2 Astra','gpt
 TASKS={'01-cart':('Fix the shopping cart','solution.py','grade_cart.py'),
        '02-ledger':('Reconcile the ledger','answer.json','grade_ledger.py'),
        '03-interface':('Build Launch Budget','index.html','grade_interface.cjs')}
-smoke_path=ROOT/'ergo-smoke-documented-route.json'
+smoke_path=ROOT/'ergo-smoke-after-activation.json'
+if not smoke_path.exists():smoke_path=ROOT/'ergo-smoke-documented-route.json'
 if not smoke_path.exists():smoke_path=ROOT/'ergo-smoke-after-upgrade.json'
 if not smoke_path.exists():smoke_path=ROOT/'ergo-smoke-responses.json'
 smoke=json.loads(smoke_path.read_text()) if smoke_path.exists() else None
@@ -24,6 +25,8 @@ if access_path.exists():
         ergo_note=('The console requested Advanced Features, but AWS documentation lists Bedrock as supported in the new experience. Activation is not an established remedy. Model authorization and usable quota require clarification; see SETUP-STATUS.md in the repository root. Historical console observations remain in aws-advanced-access-check.json.')
 if ergo_access_failed and smoke_path.name=='ergo-smoke-documented-route.json':
     ergo_note=('The project is PAID / ACTIVE. A user-requested verification of the documented Responses route returned HTTP 400; that attempt’s error body was not captured. Fresh reads show NOT_AUTHORIZED and applied Ergo quota 0. AWS documentation and the console message require clarification; Advanced Features is not an established fix and remains inactive. Ergo has no benchmark output or quality score. See ergo-smoke-documented-route.json and the repository’s docs/test-ergo.md.')
+if ergo_access_failed and smoke_path.name=='ergo-smoke-after-activation.json':
+    ergo_note=('The owner activated Advanced Features and a fresh project session removed the Bedrock console gate. The post-activation Responses probe still returned HTTP 400; its error body was not captured. Model authorization remains NOT_AUTHORIZED and applied quota 0. The old plan API now returns ResourceNotFoundException, so earlier Paid / Active readings are historical. Ergo has no benchmark output or quality score. See ergo-smoke-after-activation.json and SETUP-STATUS.md in the repository root.')
 rows=[]
 for task,(title,filename,grader) in TASKS.items():
     for model in MODELS:

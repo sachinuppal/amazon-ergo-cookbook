@@ -61,13 +61,14 @@ Then follow the [benchmark instructions](../benchmarks/2026-12-03/README.md) for
 
 ## Current observed result and stopping point
 
-The latest [sanitized probe record](../benchmarks/2026-12-03/ergo-smoke-documented-route.json) shows:
+The latest [sanitized probe record](../benchmarks/2026-12-03/ergo-smoke-after-activation.json) shows:
 
-- Correct project verified; plan PAID / ACTIVE.
+- Same intended project verified. The owner completed Advanced Features activation; a fresh console session removed the gate.
+- The old plan API now returns ResourceNotFoundException (Missing data); earlier Paid / Active readings are historical.
 - Ergo authorization `NOT_AUTHORIZED`; applied global token quota `0`.
 - One documented-route request returned HTTP 400. The helper did not capture the error body, so this attempt's precise cause is not established.
-- No model output or usable benchmark result; Advanced Features remains inactive.
+- No model output or usable benchmark result, despite completed activation.
 
-AWS lists Bedrock as a [supported new-experience service](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html), and [permits Bedrock APIs that do not create resources](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) in default-enabled commercial Regions. These statements do not grant every model's authorization or quota. The console's Advanced Features message therefore needs clarification, not an assumed irreversible fix.
+AWS lists Bedrock as a [supported new-experience service](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html), and [permits Bedrock APIs that do not create resources](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) in default-enabled commercial Regions. These statements do not grant every model's authorization or quota. The earlier console message did not establish a universal requirement. In this project activation removed that message but the subsequent API test still failed.
 
-Use the [unsent support brief](../benchmarks/2026-12-03/AWS-SUPPORT-BRIEF.md) to ask AWS which restriction prevents Ergo authorization and usable quota. Keep the current spend controls. Repeat one smoke test after AWS resolves access or identifies a concrete configuration change. Do not score access failures as model quality.
+Use the [unsent support brief](../benchmarks/2026-12-03/AWS-SUPPORT-BRIEF.md) to ask AWS which restriction prevents Ergo authorization and usable quota. Do not assume the old managed spend limit survives activation. A proposed [quota request](../benchmarks/2026-12-03/QUOTA-REQUEST.md) is ready for owner authorization. Repeat one smoke test after AWS resolves access or identifies a concrete configuration change. Do not score access failures as model quality.

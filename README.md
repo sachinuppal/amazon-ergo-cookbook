@@ -7,7 +7,7 @@
 
 An independent learning resource by **Sachin Uppal**. Includes an installable Codex skill, a detailed guidebook, a video production plan, small coding tasks, recorded experiments and a sourced content roadmap. Learning materials are free to reuse under [REUSE.txt](REUSE.txt); AWS inference and hosting have their own costs and terms.
 
-> **Honest status · 3 December 2026:** The project is PAID / ACTIVE. A new request through AWS’s documented Responses route returned HTTP 400; model authorization remains NOT_AUTHORIZED and applied Ergo quota remains 0. The helper did not capture this attempt’s error body. A previous console message requested Advanced Features, but AWS documentation lists Bedrock as supported in the new experience. Activation is not an established remedy. Ergo has no benchmark output or quality score. [Current evidence](SETUP-STATUS.md) · [How to test](docs/test-ergo.md).
+> **Honest status · 3 December 2026:** The owner activated Advanced Features. A fresh console session now opens Bedrock without the previous service gate. Ergo still reports NOT_AUTHORIZED and applied quota 0; one post-activation Responses request returned HTTP 400 with no captured error body. The old plan-status API now returns ResourceNotFoundException (Missing data), so its earlier Paid / Active result is historical. Ergo has no benchmark output or quality score. [Current evidence](SETUP-STATUS.md) · [How to test](docs/test-ergo.md).
 
 ## Start here
 

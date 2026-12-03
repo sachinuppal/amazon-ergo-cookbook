@@ -1,23 +1,27 @@
 # Current Ergo setup status
 
-Updated 3 December 2026. This record supersedes the Advanced Features recommendation in v0.1.1 and earlier guidebook/PDF/ZIP editions.
+Updated 3 December 2026 after the owner completed Advanced Features activation. Earlier evidence is preserved; this page describes the latest check.
 
-The owner completed the paid-plan upgrade. The supplied completion screenshot shows a **US$20 monthly spend limit** and **no early cost controls**. The AWS API now reports **PAID / ACTIVE**, with existing credits retained. Personal verification screens are excluded from the public giveaway.
+Activation is confirmed by the supplied completion screenshot and the live AWS Settings success banner. Opening Building Things again from AWS Settings refreshed the console session; Bedrock and the Ergo catalog then loaded without the previous activation gate. The old Model access page is retired and provides no “Modify model access” button.
 
-The earlier post-upgrade Responses API probe using the chosen `amazon-ergo` profile and Sydney source Region still returned **HTTP 400: Operation not allowed**. Model availability continues to report `NOT_AUTHORIZED`; agreement, entitlement and Region availability report `AVAILABLE`. The upgrade is complete, but model invocation remains unresolved.
+| Check | Latest result |
+| --- | --- |
+| Intended project/profile | Same Building Things project, `amazon-ergo` |
+| Selected Region | `ap-southeast-2` (Sydney) |
+| Advanced Features | Activated by the owner |
+| Global Ergo inference profile | ACTIVE |
+| Model authorization | NOT_AUTHORIZED |
+| Agreement / entitlement / Region | AVAILABLE / AVAILABLE / AVAILABLE |
+| Applied Ergo token quota | 0 tokens/minute; AWS default 10,000,000 |
+| One bounded Responses request | HTTP 400; error body not captured |
+| Old GetAccountPlanState API | ResourceNotFoundException: Missing data |
+| Ergo benchmark tasks | Not run; no model output or quality score |
+| GPT comparison tasks | All six original runs preserved |
 
-Chrome previously displayed **“Activate advanced features to access this service.”** That observation is preserved in [the console record](benchmarks/2026-12-03/aws-advanced-access-check.json). However, AWS lists Bedrock among [supported services](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html) and permits Bedrock APIs that do not create resources in default-enabled commercial Regions in its [project Region guidance](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html). These service-level statements do not guarantee access to each model. The discrepancy needs AWS clarification; the console message alone does not establish that activation is required for Ergo inference.
+See [the sanitized post-activation record](benchmarks/2026-12-03/ergo-smoke-after-activation.json) and [reproduction guide](docs/test-ergo.md). The earlier Paid / Active and credit readings describe the pre-activation state. The new plan API error is not evidence that credits disappeared. The previous managed US$20 spend limit must not be assumed to survive activation.
 
-- Installed local profile: `ergo.config.toml`, model `global.amazon.ergo-1.0`, custom Bedrock Runtime Responses provider.
-- Named-profile token wrapper and local preflight: passed.
-- Helper tests: 11 passed.
-- Ergo benchmark runner: 7 offline tests passed; live benchmark execution remains blocked.
-- Post-upgrade evidence: [sanitized probe](benchmarks/2026-12-03/ergo-smoke-after-upgrade.json).
-- Previous failures remain preserved separately.
-- Ergo comparison experiments: not run; no output or quality score.
-- Six GPT comparison runs: completed and preserved.
-- Advanced Features: not activated by the assistant.
+Activation removed the observed console gate but has not produced working Ergo inference in this check. This does not establish the cause of the remaining authorization failure or prove that every learner needs activation.
 
-At the user’s request, one fresh bounded test followed the documented Responses route without activation. It returned HTTP 400; the helper captured no error body. The separate reads confirmed PAID / ACTIVE, NOT_AUTHORIZED and applied quota 0. See [the new probe record](benchmarks/2026-12-03/ergo-smoke-documented-route.json) and [reproduction guide](docs/test-ergo.md). Earlier request bodies and errors remain historical evidence.
+The next action is a proposed [quota request](benchmarks/2026-12-03/QUOTA-REQUEST.md) for 100,000 tokens/minute on the existing Sydney project, with AWS Support escalation if needed. It is awaiting authorization to submit. A quota request does not itself establish model authorization, approval, or a spending cap. The [diagnostic support brief](benchmarks/2026-12-03/AWS-SUPPORT-BRIEF.md) is prepared and unsent.
 
-The next diagnostic step is to ask AWS to clarify this project’s Ergo authorization and quota, including the documentation/console discrepancy. The prepared [support brief](benchmarks/2026-12-03/AWS-SUPPORT-BRIEF.md) has not been sent. Advanced Features remains inactive; it is not a proven fix. Retry after an access or quota change, then run the three fixed experiments only if the smoke test passes.
+The helper suite has 11 passing offline tests and the Ergo runner has 7. No default model, alternative AWS project, IAM policy or cloud infrastructure was changed during this verification. Earlier release PDF/ZIP assets remain historical; current source guidance supersedes their activation-pending status.

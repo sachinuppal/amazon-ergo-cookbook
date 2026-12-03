@@ -1,0 +1,60 @@
+{
+  "checked_at_utc": "2026-12-03T15:28:55.099Z",
+  "aws_profile": "amazon-ergo",
+  "source_region": "ap-southeast-2",
+  "advanced_features": {
+    "activated": true,
+    "performed_by": "project owner",
+    "evidence": [
+      "User-provided completion screenshot",
+      "Live AWS Settings success banner"
+    ],
+    "console_service_gate_present_after_fresh_sign_in": false
+  },
+  "identity_matches_selected_project": true,
+  "plan_check": {
+    "operation": "GetAccountPlanState",
+    "status": "error",
+    "code": "ResourceNotFoundException",
+    "message": "Missing data for selected project; identifier redacted",
+    "interpretation": "Do not infer plan status or lost credits from this error after the experience transition."
+  },
+  "model_availability": {
+    "modelId": "amazon.ergo-1.0",
+    "agreementAvailability": {
+      "status": "AVAILABLE"
+    },
+    "authorizationStatus": "NOT_AUTHORIZED",
+    "entitlementAvailability": "AVAILABLE",
+    "regionAvailability": "AVAILABLE"
+  },
+  "inference_profile": {
+    "id": "global.amazon.ergo-1.0",
+    "status": "ACTIVE"
+  },
+  "quota": {
+    "code": "L-A0973153",
+    "applied_tokens_per_minute": 0,
+    "aws_default_tokens_per_minute": 10000000,
+    "adjustable": true,
+    "existing_change_requests": 0
+  },
+  "request": {
+    "api": "Responses",
+    "endpoint": "https://bedrock-runtime.ap-southeast-2.amazonaws.com/openai/v1/responses",
+    "model": "global.amazon.ergo-1.0",
+    "input": "Reply with exactly ERGO_OK and no other text.",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 8192,
+    "automatic_retries": 0
+  },
+  "response": {
+    "http_status": 400,
+    "process_exit_code": 3,
+    "error_body_captured": false,
+    "model_output": null,
+    "usage": null
+  },
+  "smoke_test_passed": false,
+  "interpretation": "Activation removed the observed console gate but did not produce successful Ergo inference in this check. Model authorization and zero applied quota remain unresolved. No benchmark output or quality score exists."
+}

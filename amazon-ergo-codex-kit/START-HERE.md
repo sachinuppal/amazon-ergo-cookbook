@@ -16,7 +16,7 @@ The Markdown files are editable sources for the PDFs. Keep the skill's `referenc
 
 **New AWS experience:** start with `skill/amazon-ergo-setup/references/aws-project-setup.md`. It covers Agent Toolkit, browser login, selected Region, the observed paid-plan gate, spending controls and the preferred in-memory token wrapper. The example Region is Sydney; use your project's confirmed selected Region.
 
-**Current evidence:** The project is PAID / ACTIVE. A new request through AWS’s documented Responses route returned HTTP 400; model authorization remains NOT_AUTHORIZED and applied Ergo quota remains 0. The helper did not capture this attempt’s error body. A previous console message requested Advanced Features, but AWS documentation lists Bedrock as supported in the new experience. Activation is not an established remedy. Ergo has no benchmark output or quality score. See [the test procedure](../docs/test-ergo.md).
+**Current evidence:** The owner activated Advanced Features. A fresh console session now opens Bedrock without the previous service gate. Ergo still reports NOT_AUTHORIZED and applied quota 0; one post-activation Responses request returned HTTP 400 with no captured error body. The old plan-status API now returns ResourceNotFoundException (Missing data), so its earlier Paid / Active result is historical. Ergo has no benchmark output or quality score. See [the test procedure](../docs/test-ergo.md).
 
 ## Fast path
 

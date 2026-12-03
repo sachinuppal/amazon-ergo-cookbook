@@ -2,9 +2,9 @@
 
 Prepared 3 December 2026. This is a draft for the project owner; it has not been sent.
 
-Please investigate Ergo authorization and the zero applied quota for this new-experience project. The console requests Advanced Features, but Bedrock appears in the documented supported-services list and its non-resource-creation APIs are permitted across default-enabled commercial Regions. Does this project have a model-specific eligibility, security or quota restriction? Please clarify whether activation is actually necessary for Ergo inference and how to enable access while retaining managed spend limits.
+Please investigate the remaining Ergo authorization and zero applied quota after the owner completed Advanced Features activation. The console’s activation gate has disappeared after reopening the same project, but one new Responses request still returned HTTP 400. The model is NOT_AUTHORIZED; agreement, entitlement and Region availability are AVAILABLE. The global inference profile is ACTIVE. Does this project need a model-specific eligibility change, quota allocation or service-side restriction review?
 
-- Experience: new AWS experience; now PAID / ACTIVE, confirmed by GetAccountPlanState after the owner completed the upgrade.
+- Experience: started in the new AWS experience; owner has now completed Advanced Features activation. GetAccountPlanState returned PAID / ACTIVE before activation, and ResourceNotFoundException (Missing data) after it. This API error does not establish the current credit balance.
 - Local profile: amazon-ergo. Browser sign-in and STS identity verification succeeded.
 - Source Region: ap-southeast-2 (Sydney).
 - Model: amazon.ergo-1.0; inference profile: global.amazon.ergo-1.0.
@@ -42,7 +42,7 @@ One fresh Responses request returned HTTP 400, type invalid_request_error, code 
 
 Please investigate the remaining authorization prerequisite; the paid-plan upgrade is already complete. No support message has been sent.
 
-## Later console and quota check (3 December 2026)
+## Historical console and quota check (3 December 2026)
 
 - Live Bedrock console: `Activate advanced features to access this service.`
 - Service Quotas: `L-A0973153`, global cross-region model inference tokens/minute for Amazon Ergo 1.0; applied value **0**, AWS default **10,000,000**, adjustable **true**.
@@ -53,3 +53,7 @@ Please investigate the remaining authorization prerequisite; the paid-plan upgra
 Sources for the discrepancy: [supported services](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html), [project Regions](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html), and [Ergo coding tools](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html).
 
 Please distinguish the experience gate from a separate account-security restriction or quota-allocation issue. AWS's [troubleshooting article](https://repost.aws/knowledge-center/bedrock-invokemodel-api-error) describes `Operation not allowed` and zero quotas as possible symptoms of restrictions that need AWS Support. We are asking for diagnosis, not requesting a blanket permission increase. Private project and request identifiers can be supplied through the authenticated support channel if the owner chooses to send this draft.
+
+## Latest check after owner activation
+
+Advanced Features activation completed, confirmed in AWS Settings. Fresh project sign-in removed the Bedrock console gate. The documented Responses probe returned HTTP 400 with no captured error body; no model output or usage was returned. Model authorization remains NOT_AUTHORIZED and applied quota L-A0973153 remains 0. No prior quota-change request was listed. The default quota is 10,000,000 tokens/minute, which is not the applied value. See ergo-smoke-after-activation.json and the prepared QUOTA-REQUEST.md. The proposed quota request and this narrative have not been submitted.
