@@ -7,7 +7,7 @@
 
 An independent learning resource by **Sachin Uppal**. Includes an installable Codex skill, a detailed guidebook, a video production plan, small coding tasks, recorded experiments and a sourced content roadmap. Learning materials are free to reuse under [REUSE.txt](REUSE.txt); AWS inference and hosting have their own costs and terms.
 
-> **Honest status · 3 December 2026:** The owner activated Advanced Features. A fresh console session now opens Bedrock without the previous service gate. Ergo still reports NOT_AUTHORIZED and applied quota 0; one post-activation Responses request returned HTTP 400 with no captured error body. The old plan-status API now returns ResourceNotFoundException (Missing data), so its earlier Paid / Active result is historical. Ergo has no benchmark output or quality score. [Current evidence](SETUP-STATUS.md) · [How to test](docs/test-ergo.md).
+> **Honest status · 3 December 2026:** Agent Toolkit is working with all 27 core skills installed. Advanced Features activation removed the console gate, but Ergo remains NOT_AUTHORIZED with applied quota 0. A fresh console-key test returned HTTP 400 `Operation not allowed`. The small quota request was rejected against AWS's 10-million default. A **Bedrock Allowlisting** support case is submitted and **Work in progress**. Ergo has no benchmark output or quality score. [Current evidence](SETUP-STATUS.md) · [How to test](docs/test-ergo.md).
 
 ## Start here
 

@@ -1,18 +1,18 @@
 {
   "date": "2026-12-03",
-  "edition": "post-activation verification",
-  "status": "Advanced Features activated by owner; console gate removed; Ergo HTTP 400 with NOT_AUTHORIZED and applied quota 0; six GPT runs preserved",
+  "edition": "console-key verification and support escalation",
+  "status": "Console short-term key returned Operation not allowed; small quota request rejected; Bedrock Allowlisting case submitted and Work in progress; original GPT runs preserved",
   "preservation": "35 original prompt, fixture and model-output files match their pre-publication hashes. AWS request IDs are redacted; dependency discovery is portable.",
   "files": {
-    "AWS-SUPPORT-BRIEF.md": "53a548be7f0cf8e836d7c7fe03b839e96eeeeed1922a8f4c5d6676e9449f44dc",
-    "QUOTA-REQUEST.md": "4c271f9576198dc6819153fc186c4f5195b1cc23f5a9565a60781013311de498",
-    "README.md": "a841b3e6df117be5ad05c98803c2d79771caa7a240c628ec6f24a3892f6b08a2",
-    "RESULTS.md": "dc5ff2d221592e2a6f164256c0114a256aaaba45254257d131537202819ac226",
-    "VIDEO-RUNBOOK.md": "f1146a6d76d5e191835991f57a6474b9fd392c77481fabe20e54bd664c006beb",
+    "AWS-SUPPORT-BRIEF.md": "001ded0981a3add52cf836c2264108ede89dbc1e9bc5ee726823450ddc771f45",
+    "QUOTA-REQUEST.md": "a48920ff131beaed4dffa45818ad87619370bf5f949cbdc8f0022ddd519dd26b",
+    "README.md": "0e116028c8d745ffca6eff2a01b5f4bca3399c61bec162cb6e9d4a37d6a0ba5a",
+    "RESULTS.md": "6c59c68cb8c125121d973f65d508f261cd2934cc870953dd7d4f08abf61b7019",
+    "VIDEO-RUNBOOK.md": "2eaf98415846871658332a12c848ed7e9cdbd1bd8188bf43061dbb00a3dae4fd",
     "aws-access-check.json": "316c69061dc5fcf9f4844b354444d34e40897e92b81c5792625f448b7629ea9e",
     "aws-advanced-access-check.json": "8aa8f4ef6e715cf76c5972ba55359ca39a53aa9bc4ec78d8a209c83513cca4ef",
     "aws-console-access-check.json": "f4fdb433ea6ca48a571eea2e3342b70921cb57d5fe82c75c9a67c5353a714080",
-    "comparison.html": "2cfa602a354aa2de485a9a98cbf7a945db8fe2b2127f711335a91a7657867be2",
+    "comparison.html": "2f03f701c60d22bc04bc8a25c0b4b1d9ad119f725c4ede541225b4e4564dec9b",
     "ergo-smoke-after-activation.json": "043ad179a1a1268a03eaf800a1eed1316eb43eefbd6fe9ccf1b6dd9d3e61f916",
     "ergo-smoke-after-upgrade.json": "25c5a805315d6dd91d6567f97cf1681b7cbe4a39183dba0b7e926034dda6e987",
     "ergo-smoke-documented-route.json": "224d7c61a27fdcd0d51d33e9e1aa9bcb24d60e628edad7ea4a4eb928e4427479",
@@ -60,9 +60,10 @@
     "scripts/grade_cart.py": "a6d717ad0acfc3cbea86b1f9e13ecbfd2c7d9aa8f3069f19d607d18fa2d7ce96",
     "scripts/grade_interface.cjs": "b2320a406f326333d7d667afbc54cef97ed7f6140abb6b932432a47e9bc5d196",
     "scripts/grade_ledger.py": "cbc0fea51f8cbc383f036d001afbde97f0dcec8a7725e932bf48305f57de3073",
-    "scripts/report.py": "ed365084db9be10194ad082709ad42e22fd615f6d168cc59369e2cc58aa4b2be",
+    "scripts/report.py": "6c04fa785ef261e4b6f5b72da3c279e0c7dc6b4851b432b48e9a65e3c40fb4c7",
     "scripts/run_ergo.py": "7372575a5dd7885cc78826e0e2895f6344d770958e5f3c593602f2eb44acac8a",
     "scripts/run_gpt.py": "84129122630c2ad96a3ed055a3143ccbad91fd42d67eda99b1cc04cf12cf7ea7",
-    "tests/test_ergo_runner.py": "f709bdaf23366591b6f9ef534914b26a5d169c90dc464cb9449aef23ba6b7266"
+    "tests/test_ergo_runner.py": "f709bdaf23366591b6f9ef534914b26a5d169c90dc464cb9449aef23ba6b7266",
+    "ergo-smoke-console-key.json": "ba7576ac1efb482605004862389f7421e0bd1868a7191716acd205f5b7710df9"
   }
 }

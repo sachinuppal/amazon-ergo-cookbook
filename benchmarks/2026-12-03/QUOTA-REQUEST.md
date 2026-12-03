@@ -1,20 +1,22 @@
-# Proposed Ergo quota request after activation
+# Ergo quota request: API rejection and support escalation
 
-Prepared 3 December 2026. Not submitted.
+Attempted 3 December 2026 with the owner's authorization.
 
-| Field | Proposed value |
+| Field | Value |
 | --- | --- |
-| Project/profile | The existing `amazon-ergo` project; no profile switch |
-| AWS Region | `ap-southeast-2` |
-| Service | Amazon Bedrock (`bedrock`) |
-| Quota | Global cross-region model inference tokens per minute for Amazon Ergo 1.0 |
-| Quota code | `L-A0973153` |
-| Current applied value | `0` |
-| Requested value | `100000` tokens/minute |
-| Open AWS Support case if needed | Yes, only after the owner authorizes submission |
+| Project/profile | Existing `amazon-ergo` project |
+| Source Region | `ap-southeast-2` |
+| Service / quota | `bedrock` / `L-A0973153` |
+| Applied value | 0 tokens/minute |
+| AWS default | 10,000,000 tokens/minute |
+| Requested value | 100,000 tokens/minute |
+| SupportCaseAllowed | true |
+| API result | IllegalArgumentException; no quota request created |
 
-This requests inference capacity for one bounded smoke test followed by three sequential, single-response coding experiments. The benchmark request ceiling is 32,768 output tokens per task; actual generated usage is billed separately. The requested quota is not a spending limit and does not resolve model authorization by itself.
+AWS rejected the request with: `You must provide a quota value greater than the default quota value of 1.0E7`.
 
-AWS's [request API](https://docs.aws.amazon.com/servicequotas/2019-06-24/apireference/API_RequestServiceQuotaIncrease.html) may open a Support case. Its documentation says disabling that behavior can leave the request Not approved. Do not silently create a support case or treat a submitted request as an approved quota. Check the returned status and applied quota before retrying inference.
+The API compared the requested value with the AWS default, despite the project's applied quota being zero. We did not request an arbitrary value above ten million to bypass this validation. Instead, an **Account and billing → Account Activation → Bedrock Allowlisting** case was submitted through the AWS Support console. Its observed status is **Work in progress**. Basic Support was retained; no paid support upgrade or capacity commitment was made.
 
-If AWS needs diagnostic context: Advanced Features activation completed, the console gate disappeared after reopening Building Things from AWS Settings, the global inference profile is ACTIVE, model availability remains NOT_AUTHORIZED, applied quota is 0 and one new Responses probe returned HTTP 400. The helper did not capture the error body. The old plan API now returns ResourceNotFoundException with Missing data; this does not establish that credits disappeared. Include private identifiers only in the authenticated AWS support channel, never in this repository.
+The case asks AWS to investigate model eligibility, possible service-side restrictions and the zero allocation for one smoke test followed by three sequential coding experiments. The cause remains unconfirmed. A support case, quota approval and successful inference are separate outcomes. A token quota is not a spending cap.
+
+See [sanitized evidence](ergo-smoke-console-key.json) and [support narrative](AWS-SUPPORT-BRIEF.md). Private case and project identifiers are excluded from this repository. [AWS request API reference](https://docs.aws.amazon.com/servicequotas/2019-06-24/apireference/API_RequestServiceQuotaIncrease.html).

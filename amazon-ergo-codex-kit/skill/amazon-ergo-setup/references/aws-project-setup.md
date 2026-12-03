@@ -107,3 +107,21 @@ For the three-model video comparison, reuse the fixed prompts and graders in `be
 The original project was authenticated and the AWS MCP worked. Both Converse and Responses returned `Operation not allowed`; model availability showed `NOT_AUTHORIZED` despite an allowing IAM simulation. Chrome then displayed the paid-plan gate. The owner then completed the upgrade with a US$20 monthly spend limit and no early cost controls. AWS reported PAID / ACTIVE, but one fresh Responses probe still returned HTTP 400 Operation not allowed and authorization remained NOT_AUTHORIZED. The upgrade is complete; successful Ergo generation remains unverified.
 
 A subsequent console review requested Advanced Features while the API exposed a zero applied quota. Documentation did not establish that activation was necessary for every Ergo user. The owner later activated it; opening the same project again from AWS Settings refreshed the console and removed the service gate. A new bounded Responses probe still returned HTTP 400, with no captured error body, while authorization remained NOT_AUTHORIZED and quota remained 0. GetAccountPlanState returned ResourceNotFoundException (Missing data) after the transition; do not infer current plan or credit balances from the earlier result or this error.
+
+
+## 7. Escalate persistent authorization and zero quota
+
+Use this branch when the intended project's login works but actual invocation still fails and model authorization or quota is unresolved. Preserve the error code, request route and applied quota separately from the AWS default. A freshly generated API key inherits permissions; it does not grant model eligibility.
+
+In the recorded case, an authorized request for 100,000 tokens/minute on quota `L-A0973153` was rejected: AWS required a value above the 10,000,000 default even though the applied value was zero. Do not request an arbitrary oversized quota to satisfy validation. Ask AWS to review eligibility and the zero allocation instead.
+
+When Support API reads return `SubscriptionRequiredException`, the browser may still offer account/activation help under Basic Support. No premium support purchase is needed for the observed route:
+
+1. Open the intended project's AWS Support console and inspect case history to avoid duplicates.
+2. Describe the account/service-access issue. If the UI starts with an AI conversation, proceed to **Create a case**; an AI response is not a support-case submission.
+3. Select **Account and billing → Account Activation → Bedrock Allowlisting**, when that category is offered. Select the available appropriate severity and Web contact. Do not invent company or use-case details for optional fields.
+4. Include model and inference-profile IDs, source Region, API endpoint, sanitized error, activation history and the applied/default quota discrepancy. Include the intended project identifier only in the authenticated support case. Never attach a key, shell export containing a key, login callback address or personal screenshots.
+5. Submit only when the user has authorized contacting AWS for this issue; reuse existing authorization and do not ask repeatedly. Verify the case ID and actual status on the resulting case page. Keep case identifiers private in public materials.
+6. A submitted or Work in progress case is not access approval. After AWS identifies a concrete change or grants access, recheck model authorization and applied quota, then make one bounded smoke test. Start benchmarks only after successful inference.
+
+On 3 December 2026 this route accepted a case under Basic Support, status Work in progress. The root cause and approval remain unresolved. Console labels can change; use the current form rather than assuming every project has the same options.

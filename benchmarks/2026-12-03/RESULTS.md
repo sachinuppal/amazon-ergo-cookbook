@@ -16,7 +16,7 @@ One response per model/task; no repair turns. Setup/access failures are not qual
 
 Scores measure the automated requirements only. Interface appearance should be judged separately from the screenshots and live interaction. Different transports, client overhead, retries, caching and provider load prevent these timings from establishing model-speed rankings. A single sample cannot establish reliability or a general winner.
 
-The owner activated Advanced Features and a fresh project session removed the Bedrock console gate. The post-activation Responses probe still returned HTTP 400; its error body was not captured. Model authorization remains NOT_AUTHORIZED and applied quota 0. The old plan API now returns ResourceNotFoundException, so earlier Paid / Active readings are historical. Ergo has no benchmark output or quality score. See ergo-smoke-after-activation.json and SETUP-STATUS.md in the repository root.
+A fresh console-generated short-term key returned HTTP 400 Operation not allowed. Ergo remains NOT_AUTHORIZED with applied quota 0. The authorized 100,000-token quota request was rejected against the default 10,000,000. A Basic Support case under Account Activation / Bedrock Allowlisting is submitted and Work in progress. No Ergo benchmark output or quality score exists. See ergo-smoke-console-key.json and SETUP-STATUS.md.
 
 ## Interpretation
 

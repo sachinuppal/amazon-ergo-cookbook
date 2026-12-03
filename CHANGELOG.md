@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — allowlisting case submitted
+
+Verified all 27 Agent Toolkit core skills and the named-profile connection. Tested the owner’s console-generated short-term key: HTTP 400 Operation not allowed. The authorized 100,000-token quota request was rejected against the AWS default of 10 million. Submitted a Basic Support case under Account Activation → Bedrock Allowlisting, status Work in progress. Added the support workflow to the reusable skill; preserved all original benchmark outputs and historical evidence.
+
 ## Unreleased — post-activation verification
 
 The owner completed Advanced Features activation. Reopening the same project removed the Bedrock console gate, but a fresh bounded probe still returned HTTP 400 with NOT_AUTHORIZED and applied quota 0. The old plan API returned ResourceNotFoundException. Added sanitized evidence and a proposed quota request; all original model outputs remain unchanged.

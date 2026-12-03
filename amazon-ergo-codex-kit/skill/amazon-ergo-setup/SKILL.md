@@ -25,6 +25,8 @@ For a console message requiring a paid plan, inspect the upgrade review and spen
 
 If a paid project's console requests advanced features, compare the message with current supported-services and project Region documentation before recommending activation. Bedrock is listed as supported; service-level availability does not establish model entitlement or usable quota. Escalate a documentation/console conflict to AWS for clarification. Check applied model quotas as well as model availability. Do not infer that irreversible activation or broader IAM permissions fixes a zero quota.
 
+If authorization and applied quota remain unresolved, use the support escalation branch in the project reference. Reuse the owner's existing authorization to contact AWS; verify submission rather than treating an AI chat or a saved draft as a case. A quota request or case creation does not prove model access.
+
 Use the custom provider ID `bedrock-runtime` from AWS's Ergo guide. OpenAI's separately documented built-in `amazon-bedrock-runtime` picker lists OpenAI models; do not assume it exposes Ergo. The verified walkthrough is for the CLI. A desktop or IDE request needs separate compatibility verification.
 
 ## Prepare local configuration

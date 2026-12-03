@@ -61,7 +61,7 @@ Then follow the [benchmark instructions](../benchmarks/2026-12-03/README.md) for
 
 ## Current observed result and stopping point
 
-The latest [sanitized probe record](../benchmarks/2026-12-03/ergo-smoke-after-activation.json) shows:
+The earlier [post-activation probe record](../benchmarks/2026-12-03/ergo-smoke-after-activation.json) shows:
 
 - Same intended project verified. The owner completed Advanced Features activation; a fresh console session removed the gate.
 - The old plan API now returns ResourceNotFoundException (Missing data); earlier Paid / Active readings are historical.
@@ -71,4 +71,4 @@ The latest [sanitized probe record](../benchmarks/2026-12-03/ergo-smoke-after-ac
 
 AWS lists Bedrock as a [supported new-experience service](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html), and [permits Bedrock APIs that do not create resources](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) in default-enabled commercial Regions. These statements do not grant every model's authorization or quota. The earlier console message did not establish a universal requirement. In this project activation removed that message but the subsequent API test still failed.
 
-Use the [unsent support brief](../benchmarks/2026-12-03/AWS-SUPPORT-BRIEF.md) to ask AWS which restriction prevents Ergo authorization and usable quota. Do not assume the old managed spend limit survives activation. A proposed [quota request](../benchmarks/2026-12-03/QUOTA-REQUEST.md) is ready for owner authorization. Repeat one smoke test after AWS resolves access or identifies a concrete configuration change. Do not score access failures as model quality.
+The fresh console-key probe also failed with `400 Operation not allowed`. The small [quota request](../benchmarks/2026-12-03/QUOTA-REQUEST.md) was rejected against the default value. The [support narrative](../benchmarks/2026-12-03/AWS-SUPPORT-BRIEF.md) has now been submitted through **Account and billing → Account Activation → Bedrock Allowlisting**, with status Work in progress. See [sanitized evidence](../benchmarks/2026-12-03/ergo-smoke-console-key.json). Repeat one bounded smoke test after AWS resolves access or identifies a concrete configuration change. Do not score access failures as model quality.
