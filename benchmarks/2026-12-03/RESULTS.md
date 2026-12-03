@@ -16,7 +16,7 @@ One response per model/task; no repair turns. Setup/access failures are not qual
 
 Scores measure the automated requirements only. Interface appearance should be judged separately from the screenshots and live interaction. Different transports, client overhead, retries, caching and provider load prevent these timings from establishing model-speed rankings. A single sample cannot establish reliability or a general winner.
 
-The project is PAID / ACTIVE, but the live Bedrock console now explicitly requires advanced features. Ergo authorization is NOT_AUTHORIZED and its applied global token quota is zero (AWS default: 10,000,000 per minute). Activation is irreversible and removes spend limits; the owner decision is pending. No new inference request was sent with these prerequisites unresolved. Ergo has no benchmark output or quality score. See aws-advanced-access-check.json; historical probes remain preserved.
+The project is PAID / ACTIVE. A user-requested verification of the documented Responses route returned HTTP 400; that attempt’s error body was not captured. Fresh reads show NOT_AUTHORIZED and applied Ergo quota 0. AWS documentation and the console message require clarification; Advanced Features is not an established fix and remains inactive. Ergo has no benchmark output or quality score. See ergo-smoke-documented-route.json and the repository’s docs/test-ergo.md.
 
 ## Interpretation
 

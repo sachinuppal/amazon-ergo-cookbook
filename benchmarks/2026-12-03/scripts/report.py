@@ -11,7 +11,8 @@ LABELS={'amazon-ergo-1.0':'Amazon Ergo 1.0','gpt-6.2-astra':'GPT-6.2 Astra','gpt
 TASKS={'01-cart':('Fix the shopping cart','solution.py','grade_cart.py'),
        '02-ledger':('Reconcile the ledger','answer.json','grade_ledger.py'),
        '03-interface':('Build Launch Budget','index.html','grade_interface.cjs')}
-smoke_path=ROOT/'ergo-smoke-after-upgrade.json'
+smoke_path=ROOT/'ergo-smoke-documented-route.json'
+if not smoke_path.exists():smoke_path=ROOT/'ergo-smoke-after-upgrade.json'
 if not smoke_path.exists():smoke_path=ROOT/'ergo-smoke-responses.json'
 smoke=json.loads(smoke_path.read_text()) if smoke_path.exists() else None
 ergo_access_failed=bool(smoke and not smoke.get('smoke_test_passed'))
@@ -20,7 +21,9 @@ access_path=ROOT/'aws-advanced-access-check.json'
 if access_path.exists():
     access=json.loads(access_path.read_text())
     if not access.get('advanced_features_activated'):
-        ergo_note=('The project is PAID / ACTIVE, but the live Bedrock console now explicitly requires advanced features. Ergo authorization is NOT_AUTHORIZED and its applied global token quota is zero (AWS default: 10,000,000 per minute). Activation is irreversible and removes spend limits; the owner decision is pending. No new inference request was sent with these prerequisites unresolved. Ergo has no benchmark output or quality score. See aws-advanced-access-check.json; historical probes remain preserved.')
+        ergo_note=('The console requested Advanced Features, but AWS documentation lists Bedrock as supported in the new experience. Activation is not an established remedy. Model authorization and usable quota require clarification; see SETUP-STATUS.md in the repository root. Historical console observations remain in aws-advanced-access-check.json.')
+if ergo_access_failed and smoke_path.name=='ergo-smoke-documented-route.json':
+    ergo_note=('The project is PAID / ACTIVE. A user-requested verification of the documented Responses route returned HTTP 400; that attempt’s error body was not captured. Fresh reads show NOT_AUTHORIZED and applied Ergo quota 0. AWS documentation and the console message require clarification; Advanced Features is not an established fix and remains inactive. Ergo has no benchmark output or quality score. See ergo-smoke-documented-route.json and the repository’s docs/test-ergo.md.')
 rows=[]
 for task,(title,filename,grader) in TASKS.items():
     for model in MODELS:
@@ -76,7 +79,7 @@ for task,(title,_,_) in TASKS.items():
     for r in [x for x in rows if x['task']==task]:
         status_labels={'not_run_access_error':'Not run','request_failed':'Request failed','incomplete':'Incomplete','invalid_output':'Invalid output','grading_error':'Grading error','started':'Unfinished'}
         score=f"{r['passed']}<span>/{r['total']}</span>" if r['passed'] is not None else status_labels.get(r['status'],'Pending')
-        time=f"{r['elapsed_seconds']:.1f}s observed" if 'elapsed_seconds' in r else ('Smoke test: Operation not allowed' if r['status']=='not_run_access_error' else 'Awaiting model access')
+        time=f"{r['elapsed_seconds']:.1f}s observed" if 'elapsed_seconds' in r else ('Smoke test: access unresolved' if r['status']=='not_run_access_error' else 'Awaiting model access')
         image=''
         pic=ROOT/'results'/r['model']/task/'desktop.png'
         if pic.exists():

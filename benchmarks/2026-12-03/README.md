@@ -52,9 +52,9 @@ The public release changes only script dependency discovery and documentation, n
 
 ## Later access diagnosis and prepared Ergo execution
 
-The subsequent console check explicitly requires advanced features. Applied Ergo quota `L-A0973153` is 0 despite an AWS default of 10,000,000 tokens/minute. See [the sanitized record](aws-advanced-access-check.json). An informed owner decision is pending because activation is irreversible and removes spend limits. This is a service-access blocker, not a model-quality result. No new billable inference attempt was made during this check.
+The project is PAID / ACTIVE. A new request through AWS’s documented Responses route returned HTTP 400; model authorization remains NOT_AUTHORIZED and applied Ergo quota remains 0. The helper did not capture this attempt’s error body. A previous console message requested Advanced Features, but AWS documentation lists Bedrock as supported in the new experience. Activation is not an established remedy. Ergo has no benchmark output or quality score. See [the fresh probe](ergo-smoke-documented-route.json) and [reproduction guide](../../docs/test-ergo.md). Historical console observations remain in [their original record](aws-advanced-access-check.json).
 
-After the owner-approved prerequisite is resolved and the kit's bounded smoke test passes, run the prepared Ergo harness from this benchmark directory:
+After AWS model access is resolved and the kit's bounded smoke test passes, run the prepared Ergo harness from this benchmark directory:
 
 ```sh
 python3 scripts/run_ergo.py

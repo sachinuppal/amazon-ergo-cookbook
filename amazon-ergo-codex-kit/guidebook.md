@@ -19,7 +19,7 @@ By the end, you will have a separate Ergo profile, a successful connection check
 5. Run a coding demo and inspect real test results.
 6. Install the reusable skill, troubleshoot and clean up.
 
-**Evidence boundary:** AWS browser login and toolkit access have been verified. Real Ergo API probes failed with `Operation not allowed`; Chrome identified a paid-plan requirement. The owner subsequently completed the upgrade with a US$20 monthly spend limit. AWS now reports PAID / ACTIVE, but a fresh Responses probe still returned HTTP 400 Operation not allowed and model authorization remains NOT_AUTHORIZED. A later live console check explicitly required advanced features and the applied Ergo quota was zero. That irreversible activation removes spend limits; an informed owner decision is pending. No successful Ergo generation is claimed in this edition. The local helper tests use mocked responses. Record your own result using the final worksheet.
+**Evidence boundary:** The project is PAID / ACTIVE. A new request through AWS’s documented Responses route returned HTTP 400; model authorization remains NOT_AUTHORIZED and applied Ergo quota remains 0. The helper did not capture this attempt’s error body. A previous console message requested Advanced Features, but AWS documentation lists Bedrock as supported in the new experience. Activation is not an established remedy. Ergo has no benchmark output or quality score. AWS login and toolkit identity access work. Advanced Features remains inactive. Local helper tests use mocked responses; a successful model generation is not claimed.
 
 <!-- pagebreak -->
 
@@ -136,7 +136,7 @@ In this setup, Bedrock displayed **“Upgrade to paid plan to access this servic
 
 The final **Upgrade account** button accepts monthly pay-as-you-go billing. Approve that specific commitment before an assistant clicks it, and enter any required payment details privately. Verify the resulting plan state before retrying one small inference request. Do not activate Advanced Features for this gate; it is a separate change.
 
-If a later paid-plan console explicitly requires advanced features, review that separate activation carefully. The observed flow deletes spend limits, transfers organization/security management and cannot be reversed. Get informed owner approval before submitting it. Recheck authorization and the applied quota afterward; activation is not proof of successful inference. See the [AWS activation documentation](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html).
+If a later console requests Advanced Features, compare it with the [supported-services list](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html) and [project Region policy](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html). Bedrock is listed as supported, although individual model authorization and quota are separate. Ask AWS to clarify this discrepancy before recommending activation. Activation is irreversible and deletes spend limits, so it is not a routine access fix.
 
 The reusable skill includes the complete decision path in `references/aws-project-setup.md`. A paid-plan review page is not proof of a completed upgrade, and an upgrade is not proof that all model authorization issues are fixed.
 

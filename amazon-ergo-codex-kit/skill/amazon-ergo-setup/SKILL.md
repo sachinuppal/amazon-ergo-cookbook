@@ -23,7 +23,7 @@ Set up Agent Toolkit from its official setup instructions when needed, preservin
 
 For a console message requiring a paid plan, inspect the upgrade review and spending controls. Get specific approval before accepting pay-as-you-go billing. Do not activate Advanced Features as a routine workaround. Keep a blocked setup report while approval or authentication is pending; continue independent local preparation.
 
-If a paid project's console explicitly requires advanced features, follow the separate activation branch in the project reference. Review its irreversible changes and deleted spend limits with the owner before activation. Check applied model quotas as well as model availability; a nonzero AWS default does not mean the project has usable capacity. Do not promise activation resolves every quota or authorization restriction.
+If a paid project's console requests advanced features, compare the message with current supported-services and project Region documentation before recommending activation. Bedrock is listed as supported; service-level availability does not establish model entitlement or usable quota. Escalate a documentation/console conflict to AWS for clarification. Check applied model quotas as well as model availability. Do not infer that irreversible activation or broader IAM permissions fixes a zero quota.
 
 Use the custom provider ID `bedrock-runtime` from AWS's Ergo guide. OpenAI's separately documented built-in `amazon-bedrock-runtime` picker lists OpenAI models; do not assume it exposes Ergo. The verified walkthrough is for the CLI. A desktop or IDE request needs separate compatibility verification.
 
@@ -48,7 +48,7 @@ Never request a credential in chat, print it, or embed it in TOML, a prompt, a s
 3. Start `codex --profile ergo --sandbox read-only --ask-for-approval on-request`. Inspect `/status` for the selected provider and model. Request a short response, then a harmless local file read and a follow-up turn. A model's answer about its own identity is not routing evidence.
 4. If the user wants a coding demo, launch a disposable project with `--sandbox workspace-write --ask-for-approval on-request`. When the companion kit is present, use its `demo/TASK.md`, sample CSV and acceptance tests. Otherwise choose a small standard-library task with a hand-checkable result, such as summing a fictional CSV. Inspect the actual files and independently check the result; do not count narrative claims as a pass.
 
-On a failure, use the references' diagnosis tables. Inspect the status code and the effective nonsecret config. `Operation not allowed` is generic: check the actual console and project plan before assigning a cause. Stop repeated billable attempts when the same prerequisite remains unresolved. After a real change, make one new probe and preserve the previous failure. Never disable sandboxing or switch model providers just to hide an error.
+On a failure, use the references' diagnosis tables. Inspect the status code and the effective nonsecret config. `Operation not allowed` is generic: check the actual console and project plan before assigning a cause. Stop repeated billable attempts when the same prerequisite remains unresolved. After a real change, or for an explicitly requested bounded verification, make one probe and preserve the previous failure. Never disable sandboxing or switch model providers just to hide an error.
 
 ## Handoff
 

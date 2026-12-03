@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — documented-route verification
+
+Corrected the earlier inference that Advanced Features was a proven prerequisite. The console message conflicts with AWS’s supported-service and Region guidance; model eligibility and quota require clarification. One user-requested Responses verification returned HTTP 400, with fresh NOT_AUTHORIZED and applied quota 0 reads. Added a reproducible test guide, preserved previous evidence and all six GPT outputs. v0.1.1 PDF/ZIP assets remain historical and are superseded by current source guidance.
+
 ## v0.1.1 — 3 December 2026
 
 Identified the paid project’s explicit advanced-features service gate and zero applied Ergo token quota. Documented the irreversible activation and removed spend limits in the reusable skill and Edition 1.3 guides. Activation is awaiting an informed owner decision; Ergo still has no benchmark output or quality score.

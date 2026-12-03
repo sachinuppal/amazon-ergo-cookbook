@@ -1,0 +1,45 @@
+{
+  "checked_at_utc": "2026-12-03T15:10:34.357Z",
+  "purpose": "One user-requested verification of the documented Responses route; no Advanced Features activation",
+  "aws_profile": "amazon-ergo",
+  "source_region": "ap-southeast-2",
+  "identity_matches_selected_project": true,
+  "plan": {
+    "type": "PAID",
+    "status": "ACTIVE"
+  },
+  "model_availability": {
+    "modelId": "amazon.ergo-1.0",
+    "agreementAvailability": {
+      "status": "AVAILABLE"
+    },
+    "authorizationStatus": "NOT_AUTHORIZED",
+    "entitlementAvailability": "AVAILABLE",
+    "regionAvailability": "AVAILABLE"
+  },
+  "applied_quota": {
+    "code": "L-A0973153",
+    "name": "Global cross-region model inference tokens per minute for Amazon Ergo 1.0",
+    "value": 0,
+    "adjustable": true
+  },
+  "request": {
+    "api": "Responses",
+    "endpoint": "https://bedrock-runtime.ap-southeast-2.amazonaws.com/openai/v1/responses",
+    "model": "global.amazon.ergo-1.0",
+    "input": "Reply with exactly ERGO_OK and no other text.",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 8192,
+    "automatic_retries": 0
+  },
+  "response": {
+    "http_status": 400,
+    "process_exit_code": 3,
+    "error_body": "Not captured by the bounded helper; do not infer this attempt's error message from historical probes.",
+    "model_output": null,
+    "usage": null
+  },
+  "smoke_test_passed": false,
+  "advanced_features_activated": false,
+  "interpretation": "Model access remains unresolved. The console message and supported-services documentation conflict; Advanced Features is not an established remedy. No Ergo benchmark output or quality score exists."
+}

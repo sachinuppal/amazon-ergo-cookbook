@@ -7,7 +7,7 @@
 
 An independent learning resource by **Sachin Uppal**. Includes an installable Codex skill, a detailed guidebook, a video production plan, small coding tasks, recorded experiments and a sourced content roadmap. Learning materials are free to reuse under [REUSE.txt](REUSE.txt); AWS inference and hosting have their own costs and terms.
 
-> **Honest status · 3 December 2026:** the AWS project is Paid / Active, but Bedrock now explicitly requires advanced features and Ergo's applied quota is zero. Activation is irreversible and removes spend limits; an owner decision is pending. Ergo experiments are **not run**. Six GPT comparison outputs and a tested Ergo runner are available. [Read the evidence](SETUP-STATUS.md).
+> **Honest status · 3 December 2026:** The project is PAID / ACTIVE. A new request through AWS’s documented Responses route returned HTTP 400; model authorization remains NOT_AUTHORIZED and applied Ergo quota remains 0. The helper did not capture this attempt’s error body. A previous console message requested Advanced Features, but AWS documentation lists Bedrock as supported in the new experience. Activation is not an established remedy. Ergo has no benchmark output or quality score. [Current evidence](SETUP-STATUS.md) · [How to test](docs/test-ergo.md).
 
 ## Start here
 
@@ -16,6 +16,7 @@ An independent learning resource by **Sachin Uppal**. Includes an installable Co
 | Understand Ergo and the tools around it | [Overview](docs/overview.md) |
 | Follow the complete setup walkthrough | [Guidebook](amazon-ergo-codex-kit/guidebook.md) |
 | Download PDFs and the ready-to-share ZIP | [Latest release](https://github.com/sachinuppal/amazon-ergo-cookbook/releases/latest) |
+| Test the documented API route | [Bounded smoke test and next steps](docs/test-ergo.md) |
 | Install the reusable Codex skill | [Skill installation](docs/install-skill.md) |
 | Resolve login, plan or model access failures | [Access troubleshooting](docs/access-troubleshooting.md) |
 | Understand prices and spending controls | [Cost guide](docs/costs.md) |
@@ -23,6 +24,8 @@ An independent learning resource by **Sachin Uppal**. Includes an installable Co
 | Practice on a small fictional dataset | [Expense-summary starter](amazon-ergo-codex-kit/demo/TASK.md) |
 | Record a tutorial | [Video execution plan](amazon-ergo-codex-kit/video-execution-plan.md) · [Comparison runbook](benchmarks/2026-12-03/VIDEO-RUNBOOK.md) |
 | Find a resource or suggest the next guide | [Sources](research/SOURCES.md) · [Roadmap](ROADMAP.md) |
+
+The v0.1.1 PDF/ZIP release is historical. Its claim that Advanced Features is a prerequisite is superseded by the current source guidance linked above. Use the checkout below for the correction.
 
 ## Get the kit
 

@@ -10,8 +10,8 @@ Checked 3 December 2026. The current case study is **unresolved model access**, 
 | Login succeeds, but tools use the wrong project | Verify the named profile and MCP configuration privately |
 | Bedrock console explicitly requires a paid plan | Review the real billing flow and spend controls; obtain the owner's billing authorization |
 | Plan is Paid / Active, but inference fails | Inspect model availability and the exact API error; do not assume the plan change fixed access |
-| Paid console explicitly requires advanced features | Review irreversible activation, removed spend limits and management changes with the owner before proceeding |
-| Applied model quota is zero despite a nonzero AWS default | Resolve explicit service prerequisites, then recheck; a persistent service-side restriction may require AWS Support |
+| Paid console requests advanced features | Compare the supported-services and project Region documentation; ask AWS to clarify a conflict before recommending irreversible activation |
+| Applied model quota is zero despite a nonzero AWS default | Check model authorization and request AWS diagnosis or quota enablement; a nonzero default is not usable project capacity |
 | Previously working requests suddenly fail | Check AWS Settings > Billing for spend status or a paused project |
 | API probe succeeds, Codex fails | Compare client version, profile, endpoint, token Region and supported API |
 | Codex answers but cannot act on local files | Verify the intended sandbox and tool permissions with a harmless local read |
@@ -31,6 +31,8 @@ The post-upgrade result is preserved in [the probe record](../benchmarks/2026-12
 
 ## Next diagnostic step
 
-The current console identifies an advanced-features prerequisite. This is a separate, irreversible transition that deletes spend limits and gives the owner organization/security administration. Review the [AWS activation documentation](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html) and obtain informed approval. After completion, recheck the console, model authorization and applied quota before a new bounded probe.
+The console message does not establish an inference prerequisite. AWS lists Bedrock in its [new-experience supported services](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html); its [Region policy](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) permits Bedrock APIs that do not create resources in default-enabled commercial Regions. Neither statement grants this project model authorization or quota. Ask AWS to reconcile the discrepancy and enable the required model access if eligible.
+
+A user-requested verification of the documented route still returned HTTP 400, with NOT_AUTHORIZED and quota 0 on separate reads. See [how to reproduce](test-ergo.md) and [the fresh record](../benchmarks/2026-12-03/ergo-smoke-documented-route.json). Advanced Features was not activated; do not keep repeating the same request without a relevant change.
 
 AWS's [invocation troubleshooting](https://repost.aws/knowledge-center/bedrock-invokemodel-api-error) explains that `Operation not allowed` and zero quotas can also reflect service-side restrictions requiring support. This is a possible additional blocker, not a confirmed diagnosis of a security restriction in this project. The [support brief](../benchmarks/2026-12-03/AWS-SUPPORT-BRIEF.md) is prepared and unsent. Do not repeatedly send the same request, substitute another project, or broaden IAM policies without evidence.

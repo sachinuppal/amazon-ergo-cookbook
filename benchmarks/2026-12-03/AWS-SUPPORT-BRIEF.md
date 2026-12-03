@@ -2,7 +2,7 @@
 
 Prepared 3 December 2026. This is a draft for the project owner; it has not been sent.
 
-Please investigate the relationship between the new-experience advanced-features gate and Amazon Ergo's zero applied quota for this project. A paid-plan upgrade did not resolve inference. The Bedrock console now explicitly requires advanced features, but we have not activated them because that irreversible transition deletes spending controls. Is activation required for Ergo in this project, and would any additional service-side restriction remain afterward?
+Please investigate Ergo authorization and the zero applied quota for this new-experience project. The console requests Advanced Features, but Bedrock appears in the documented supported-services list and its non-resource-creation APIs are permitted across default-enabled commercial Regions. Does this project have a model-specific eligibility, security or quota restriction? Please clarify whether activation is actually necessary for Ergo inference and how to enable access while retaining managed spend limits.
 
 - Experience: new AWS experience; now PAID / ACTIVE, confirmed by GetAccountPlanState after the owner completed the upgrade.
 - Local profile: amazon-ergo. Browser sign-in and STS identity verification succeeded.
@@ -47,7 +47,9 @@ Please investigate the remaining authorization prerequisite; the paid-plan upgra
 - Live Bedrock console: `Activate advanced features to access this service.`
 - Service Quotas: `L-A0973153`, global cross-region model inference tokens/minute for Amazon Ergo 1.0; applied value **0**, AWS default **10,000,000**, adjustable **true**.
 - Project still PAID / ACTIVE; model authorization still NOT_AUTHORIZED.
-- Activation review says the change is irreversible, deletes spend limits and transfers organization/security management. The owner decision is pending. No verification code or activation request has been submitted.
-- No further inference request was sent while this prerequisite remained unchanged.
+- Activation review says the change is irreversible, deletes spend limits and transfers organization/security management. Activation has not been established as necessary. No verification code or activation request has been submitted.
+- A later user-requested verification of the documented Responses route returned HTTP 400. The helper did not capture that attempt’s error body. Separate fresh reads still showed PAID / ACTIVE, NOT_AUTHORIZED and applied quota 0. See ergo-smoke-documented-route.json.
+
+Sources for the discrepancy: [supported services](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html), [project Regions](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html), and [Ergo coding tools](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html).
 
 Please distinguish the experience gate from a separate account-security restriction or quota-allocation issue. AWS's [troubleshooting article](https://repost.aws/knowledge-center/bedrock-invokemodel-api-error) describes `Operation not allowed` and zero quotas as possible symptoms of restrictions that need AWS Support. We are asking for diagnosis, not requesting a blanket permission increase. Private project and request identifiers can be supplied through the authenticated support channel if the owner chooses to send this draft.
